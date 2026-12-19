@@ -29,7 +29,7 @@ export const SPECS: [string, string][] = [
 ];
 
 export const AMENITIES = ['Grand lobby with designer entrance gate', 'Automated puzzle car parking', 'Visitor parking', 'Landscaped garden on natural ground',
-  'Fitness centre on the 15th floor', 'Open-to-sky terraces on the 15th floor'];
+  'Fitness centre on the 8th floor', 'Society office'];
 
 export const HOMES = [
   { type: '1 RK', sizes: '252–298', img: '/img/rk.jpg', line: 'A first home or a rental investment in South Mumbai.', rooms: 'One room, kitchen, toilet with shower' },
@@ -38,11 +38,12 @@ export const HOMES = [
   { type: '1.5 BHK', sizes: '621', img: '/img/plan8.jpg', line: 'The single largest home in Phase II, on the 8th floor. Adjacent homes can also combine into a 2 or 3 BHK.', rooms: 'Living, bedroom and an extra half room; see the 8th-floor plan' },
 ];
 
-/** Static copy of the 35 flats, used if the database cannot be reached. */
-export const FLATS: { no: string; floor: number; type: string; sqft: number }[] = [
-  ['803', 8, '1.5 BHK', 621], ['804', 8, '1 BHK', 419], ['805', 8, '1 RK', 296],
-  ...[9, 10, 11, 12, 13, 14].flatMap((f) => [[`${f}01`, f, '1 RK', 298], [`${f}02`, f, '1 RK', 298], [`${f}03`, f, '1 BHK (Large)', 488], [`${f}04`, f, '1 BHK', 442], [`${f}05`, f, '1 RK', 296]]),
-  ['1501', 15, '1 RK', 298], ['1502', 15, '1 RK (Compact)', 252],
-].map(([no, floor, type, sqft]) => ({ no: String(no), floor: Number(floor), type: String(type), sqft: Number(sqft) }));
+/** The Phase II homes per the revised plan (Dec 2026): floors 9 to 15 all follow the typical layout.
+ *  The 8th floor holds the refuge area, the fitness centre and the society office. */
+export const FLATS: { no: string; floor: number; type: string; sqft: number }[] = [9, 10, 11, 12, 13, 14, 15].flatMap((f) => [
+  { no: `${f}01`, floor: f, type: '1 RK', sqft: 298 }, { no: `${f}02`, floor: f, type: '1 RK', sqft: 298 },
+  { no: `${f}03`, floor: f, type: '1 BHK (Large)', sqft: 488 }, { no: `${f}04`, floor: f, type: '1 BHK', sqft: 442 },
+  { no: `${f}05`, floor: f, type: '1 RK', sqft: 296 },
+]);
 
-export const planFor = (floor: number) => (floor === 8 ? '/img/plan8.jpg' : floor === 15 ? '/img/plan15.jpg' : '/img/plan.jpg');
+export const planFor = (_floor: number) => '/img/plan.jpg';

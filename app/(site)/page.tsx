@@ -15,7 +15,8 @@ async function load() {
     const flats = await q<{ no: string; floor: number; type: string; carpet_sqft: number; status: string }>('select no, floor, type, carpet_sqft, status from flats order by floor, no');
     const ups = await q<{ id: number; date: string; title: string; body: string; has_photo: boolean }>(
       'select id, date, title, body, photo is not null as has_photo from updates where public order by date desc, id desc limit 3');
-    return { flats: flats.map((f) => ({ no: f.no, floor: f.floor, type: f.type, sqft: f.carpet_sqft, booked: f.status === 'booked' })), ups };
+    const booked = new Set(flats.filter((f) => f.status === 'booked').map((f) => f.no));
+    return { flats: FLATS.map((f) => ({ ...f, booked: booked.has(f.no) })), ups };
   } catch {
     return { flats: FLATS.map((f) => ({ ...f, booked: false })), ups: [] };
   }
@@ -29,19 +30,19 @@ const HOMES: Home[] = [
   { key: '1bhk', name: '1 BHK', size: '442 sq.ft carpet', plan: '/img/flat-04.jpg', alt: 'Plan of flat 04, a 1 BHK',
     line: 'A living room long enough for a sofa and a dining table, a bedroom of its own, and the bath and WC kept separate.',
     rooms: [['Living', '5.40 × 3.05 m'], ['Bedroom', '2.75 × 2.90 m'], ['Kitchen', '2.10 × 3.05 m'], ['Bath', '1.50 × 1.50 m'], ['WC', '0.90 × 1.50 m']],
-    where: 'Flat 04 on floors 9 to 14, on the Mazagon Dock side.', dock: true },
+    where: 'Flat 04 on floors 9 to 15, on the Mazagon Dock side.', dock: true },
   { key: '1bhk-large', name: '1 BHK large', size: '488 sq.ft carpet', plan: '/img/flat-03.jpg', alt: 'Plan of flat 03, the larger 1 BHK',
     line: 'The roomiest layout on the typical floors: a deep living room, a bedroom over four metres long and two toilets.',
     rooms: [['Living', '2.74 × 5.70 m'], ['Bedroom', '2.75 × 4.33 m'], ['Kitchen', '2.52 × 1.93 m'], ['Toilet', '2.68 × 1.22 m'], ['Toilet', '2.53 × 1.20 m']],
-    where: 'Flat 03 on floors 9 to 14.' },
+    where: 'Flat 03 on floors 9 to 15.' },
   { key: '1rk-05', name: '1 RK', size: '296 sq.ft carpet', plan: '/img/flat-05.jpg', alt: 'Plan of flat 05, a 1 RK',
     line: 'One good-sized room with a kitchen big enough to eat in, and the bath and WC kept separate.',
     rooms: [['Room', '2.90 × 4.07 m'], ['Kitchen', '2.75 × 2.90 m'], ['Bath', '1.20 × 1.50 m'], ['WC', '0.90 × 1.50 m']],
-    where: 'Flat 05 on floors 9 to 14, on the Mazagon Dock side.', dock: true },
+    where: 'Flat 05 on floors 9 to 15, on the Mazagon Dock side.', dock: true },
   { key: '1rk-01', name: '1 RK', size: '298 sq.ft carpet', plan: '/img/flat-01.jpg', alt: 'Plan of flat 01, a 1 RK',
     line: 'A wide main room, a separate kitchen, and the bath and WC kept apart.',
     rooms: [['Room', '4.40 × 3.05 m'], ['Kitchen', '2.10 × 2.90 m'], ['Bath', '1.50 × 1.20 m'], ['WC', '0.90 × 1.20 m']],
-    where: 'Flats 01 and 02 on floors 9 to 14, and on the 15th floor.' },
+    where: 'Flats 01 and 02 on floors 9 to 15.' },
 ];
 
 export default async function Home() {
@@ -57,7 +58,7 @@ export default async function Home() {
           <div className="wrap">
             <div>
               <h1>A small home, done properly</h1>
-              <p className="lead">Thirty-five compact homes, 252 to 621 sq.ft, on floors 8 to 15 of Empire Gold on Dockyard Road, Mazgaon. The seven floors below are built and lived in.</p>
+              <p className="lead">Thirty-five compact homes, 296 to 488 sq.ft, on floors 9 to 15 of Empire Gold on Dockyard Road, Mazgaon. The seven floors below are built and lived in.</p>
               <div className="acts">
                 <a className="btn btn-gold" href={wa('Hi, I would like to know more about Empire Gold, Mazgaon.')} target="_blank" rel="noopener">WhatsApp us</a>
                 <a className="btn btn-line" href="#visit">Book a site visit</a>
@@ -128,17 +129,6 @@ export default async function Home() {
                 </div>
               </article>
             ))}
-            <article className="home">
-              <div className="plan"><img src="/img/plan8.jpg" alt="Plan of the 8th floor, with the 1.5 BHK" loading="lazy" /></div>
-              <div>
-                <h3>1.5 BHK</h3>
-                <span className="sz">621 sq.ft carpet</span>
-                <p className="d">The largest home in Phase II and the only one of its kind: a living room, a bedroom and a second room for a study or a child.</p>
-                <ul className="rooms"><li><span>Living</span>2.71 × 5.70 m</li><li><span>Bedroom</span>2.75 × 2.08 m</li><li><span>Second room</span>2.25 × 2.90 m</li><li><span>Kitchen</span>2.55 × 1.93 m</li></ul>
-                <p className="where">Flat 803, on the 8th floor.</p>
-                <a className="btn btn-line wa" href={wa('Hi, please send me the details and plan of the 1.5 BHK (621 sq.ft) at Empire Gold.')} target="_blank" rel="noopener">WhatsApp me this plan</a>
-              </div>
-            </article>
             <p className="note">Room sizes are taken from the architect&apos;s drawings. Sizes in sq.ft are MahaRERA carpet area; the C.A. figures printed on the drawings are BMC carpet area, which is smaller.</p>
           </div>
         </section>
@@ -152,7 +142,7 @@ export default async function Home() {
             </figure>
             <div>
               <h2>Flats 04 and 05 face the dock</h2>
-              <p className="lead">On floors 9 to 14, the 04 and 05 homes sit on the Mazagon Dock side of the building, looking toward the dock and the harbour beyond it.</p>
+              <p className="lead">On floors 9 to 15, the 04 and 05 homes sit on the Mazagon Dock side of the building, looking toward the dock and the harbour beyond it.</p>
             </div>
           </div>
         </section>
@@ -172,7 +162,7 @@ export default async function Home() {
             <h2>What it is built with</h2>
             <div className="specs">{SPECS.map(([a, b]) => <div key={a}><h3>{a}</h3><p>{b}</p></div>)}</div>
             <p className="amen"><b>In the building:</b> {AMENITIES.join(', ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}.</p>
-            <p className="note">The fitness centre and 15th-floor terraces are common amenities shared by all residents. Car parking is allotted separately.</p>
+            <p className="note">The fitness centre on the 8th floor is a common amenity shared by all residents. Car parking is allotted separately.</p>
           </div>
         </section>
 

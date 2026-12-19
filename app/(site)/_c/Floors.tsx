@@ -1,13 +1,13 @@
-// The floor directory: Phase II floors 15 down to 8, each opening to its homes and plan. Floors 1–7 sit below as one row.
+// The floor directory: Phase II floors 15 down to 9, then the 8th (amenities), each opening to its homes and plan. Floors 1–7 sit below as one row.
 import { planFor } from '@/lib/project';
 
 type Flat = { no: string; floor: number; type: string; sqft: number; booked: boolean };
-const dock = (h: Flat) => h.floor >= 9 && h.floor <= 14 && /0[45]$/.test(h.no);
+const dock = (h: Flat) => h.floor >= 9 && h.floor <= 15 && /0[45]$/.test(h.no);
 const ord = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
-const NOTE: Record<number, string> = { 8: 'Includes the 1.5 BHK, the largest home in Phase II.', 15: 'Top floor, beside the fitness centre and the open-to-sky terraces.' };
+const NOTE: Record<number, string> = { 15: 'The top floor.' };
 
 export default function Floors({ flats }: { flats: Flat[] }) {
-  const floors = [15, 14, 13, 12, 11, 10, 9, 8];
+  const floors = [15, 14, 13, 12, 11, 10, 9];
   return (
     <div className="dir">
       {floors.map((n) => {
@@ -40,6 +40,7 @@ export default function Floors({ flats }: { flats: Flat[] }) {
           </details>
         );
       })}
+      <div className="fl p1"><div className="row"><span className="bar" aria-hidden="true" /><span className="n">8</span><span>Refuge floor, with the fitness centre and the society office.</span></div></div>
       <div className="fl p1"><div className="row"><span className="bar" aria-hidden="true" /><span className="n">1–7</span><span>Phase I. Built, sold and lived in.</span></div></div>
     </div>
   );
