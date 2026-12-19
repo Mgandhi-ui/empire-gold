@@ -102,28 +102,26 @@ export default async function Home() {
               <span className="f8num" aria-hidden="true">8</span>
               <div>
                 <h2>A whole floor that belongs to everyone</h2>
-                <p className="lead">Between Phase I and Phase II, the 8th floor has no flats for sale. It is given to the building: a gym, a namaz and learning room, a play deck for children, the society office and a covered refuge area. You will not find a floor like it in a building this size in Mazgaon.</p>
+                <p className="lead">Between Phase I and Phase II, the 8th floor is given to the building: a fitness centre, a namaz and learning centre, the society office and a covered refuge area. A floor like this is rare for a building of this size in Mazgaon.</p>
               </div>
             </div>
             <dl className="f8stats">
-              <div><dt>1,100 sq.ft</dt><dd>indoor recreation space</dd></div>
-              <div><dt>580 sq.ft</dt><dd>covered refuge area, a fire-safety standard</dd></div>
-              <div><dt>215 sq.ft</dt><dd>society office</dd></div>
+              <div><dt>1,100+ sq.ft</dt><dd>Recreation space</dd></div>
+              <div><dt>580 sq.ft</dt><dd>Covered refuge area</dd></div>
+              <div><dt>200+ sq.ft</dt><dd>Society office</dd></div>
             </dl>
             <Floor8 />
             <div className="f8list">
-              <div><h3>Fitness centre</h3><p>About 500 sq.ft: cardio machines, weights and a multi-gym, opening onto an open-to-sky deck.</p></div>
-              <div><h3>Namaz and learning room</h3><p>About 600 sq.ft, carpeted: daily namaz, and Quran and other classes for the building&apos;s children.</p></div>
-              <div><h3>Kids&apos; play deck</h3><p>Open to the sky with a 1.2 m parapet, so children can play without leaving the building.</p></div>
-              <div><h3>Society office</h3><p>215 sq.ft for the committee and the building&apos;s day-to-day running.</p></div>
-              <div><h3>Refuge area</h3><p>580 sq.ft, covered and tiled, kept clear as a safe place for every resident in an emergency.</p></div>
+              <div><h3>Fitness centre</h3><p>500 sq.ft approx. Cardio machines, weights and a multi-gym.</p></div>
+              <div><h3>Namaz and learning centre</h3><p>600 sq.ft approx. For namaz and learning.</p></div>
+              <div><h3>Society office</h3><p>200+ sq.ft.</p></div>
+              <div><h3>Refuge area</h3><p>580 sq.ft, covered. A fire-safety standard for every resident.</p></div>
             </div>
-            <div className="g3 a8row">
-              <figure><Photo k="gym" ratio="4/3" /><figcaption>Fitness centre</figcaption></figure>
-              <figure><Photo k="prayer" ratio="4/3" /><figcaption>Namaz and learning room</figcaption></figure>
-              <figure><Photo k="deck" ratio="4/3" /><figcaption>Kids&apos; play deck</figcaption></figure>
+            <div className="g2 a8row">
+              <figure><Photo k="gym" ratio="16/10" /><figcaption>Fitness centre</figcaption></figure>
+              <figure><Photo k="prayer" ratio="16/10" /><figcaption>Namaz and learning centre</figcaption></figure>
             </div>
-            <p className="note">Common amenities for all residents of Phase I and Phase II. The 1,100 sq.ft is built-up area; the society office is carpet area. Final layout as per sanctioned plans.</p>
+            <p className="note">Common amenities for all residents of Phase I and Phase II. Areas are approximate. Final layout as per sanctioned plans.</p>
           </div>
         </section>
 
