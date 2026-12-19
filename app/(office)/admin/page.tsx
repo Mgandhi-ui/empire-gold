@@ -7,8 +7,8 @@ import { Head, Kpi, Stage, Flash, maskPhone, type SP } from '../_ui';
 export default async function Dashboard({ searchParams }: { searchParams: SP }) {
   await need('admin', 'staff');
   const k = (await one<Record<string, number>>(`select
-      (select count(*) from flats where status='available') avail,
-      (select count(*) from flats where status='hold') hold,
+      (select count(*) from flats where listed and status='available') avail,
+      (select count(*) from flats where listed and status='hold') hold,
       (select count(*) from bookings where status<>'cancelled') booked,
       (select coalesce(sum(agreement_value),0) from bookings where status<>'cancelled') sales,
       (select coalesce(sum(r.amount),0) from receipts r join bookings b on b.id=r.booking_id where b.status<>'cancelled') collected,

@@ -11,7 +11,7 @@ export default async function Inventory({ searchParams }: { searchParams: SP }) 
   await need('admin', 'staff');
   const base = Number(await setting('rate_sqft', '35000'));
   const flats = await q<F>(`select f.*, b.id booking, c.name buyer, b.agreement_value value from flats f
-    left join bookings b on b.flat_no = f.no and b.status <> 'cancelled' left join customers c on c.id = b.customer_id order by f.floor desc, f.no`);
+    left join bookings b on b.flat_no = f.no and b.status <> 'cancelled' left join customers c on c.id = b.customer_id where f.listed order by f.floor desc, f.no`);
   const floors = [...new Set(flats.map((f) => f.floor))];
   const open = flats.filter((f) => f.status !== 'booked');
   const openValue = open.reduce((t, f) => t + f.carpet_sqft * (f.rate_sqft ?? base), 0);

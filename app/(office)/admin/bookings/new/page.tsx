@@ -10,7 +10,7 @@ export default async function NewBooking({ searchParams }: { searchParams: SP })
   const lead = leadId ? await one<{ id: number; name: string; phone: string; email: string | null; partner_id: string | null; partner_until: string | null; flat_no: string | null }>(
     'select id, name, phone, email, partner_id, partner_until, flat_no from leads where id = $1', [leadId]) : undefined;
   const base = Number(await setting('rate_sqft', '35000'));
-  const flats = await q<{ no: string; type: string; carpet_sqft: number; status: string; rate_sqft: number | null }>(`select no, type, carpet_sqft, status, rate_sqft from flats where status <> 'booked' order by floor, no`);
+  const flats = await q<{ no: string; type: string; carpet_sqft: number; status: string; rate_sqft: number | null }>(`select no, type, carpet_sqft, status, rate_sqft from flats where listed and status <> 'booked' order by floor, no`);
   const partners = await q<{ id: string; firm: string; brokerage_pct: number }>(`select id, firm, brokerage_pct from partners where status='active' order by firm`);
   const pick = lead?.flat_no && flats.some((f) => f.no === lead.flat_no) ? lead.flat_no : '';
   const pickFlat = flats.find((f) => f.no === pick);

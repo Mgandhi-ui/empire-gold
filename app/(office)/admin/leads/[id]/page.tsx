@@ -20,7 +20,7 @@ export default async function LeadPage({ params, searchParams }: { params: { id:
   if (!l) notFound();
   const notes = await q<{ at: string; text: string; who: string | null }>(`select n.at, n.text, u.name who from lead_notes n left join users u on u.id = n.by_user where n.lead_id = $1 order by n.at desc`, [id]);
   const team = await q<{ id: string; name: string }>(`select id, name from users where role in ('admin','staff') and active order by name`);
-  const flats = await q<{ no: string; type: string; status: string }>(`select no, type, status from flats order by floor, no`);
+  const flats = await q<{ no: string; type: string; status: string }>(`select no, type, status from flats where listed order by floor, no`);
   const t = todayIST();
   return (
     <>
