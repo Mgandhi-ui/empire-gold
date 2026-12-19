@@ -6,7 +6,6 @@ import { PHOTOS } from '@/lib/photos';
 import { Header, Footer } from './_c/Chrome';
 import Floors from './_c/Floors';
 import Photo from './_c/Photo';
-import Floor8 from './_c/Floor8';
 import EnquiryForm from './_c/EnquiryForm';
 
 export const revalidate = 300; // refresh booked flats and updates every 5 minutes
@@ -111,7 +110,6 @@ export default async function Home() {
               <div><dt>580+ sq.ft</dt><dd>Covered refuge area</dd></div>
               <div><dt>200+ sq.ft</dt><dd>Society office</dd></div>
             </dl>
-            <Floor8 />
             <div className="f8tiles">
               {([
                 ['gym', 'Fitness centre', '500 sq.ft approx.', 'Cardio machines, weights and a multi-gym.'],
