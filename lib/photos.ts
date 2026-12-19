@@ -11,6 +11,8 @@ export const PHOTOS = {
   kids:     { file: null, shot: 'The same room set for children’s classes (artistic impression to come)' },
   prayer:   { file: null, shot: 'Namaz and learning centre (artistic impression to come)' },
   deck:     { file: null, shot: 'Open-to-sky deck for kids’ play (artistic impression to come)' },
+  office:   { file: null, shot: 'Society office (artistic impression to come)' },
+  refuge:   { file: null, shot: 'Covered refuge area (artistic impression to come)' },
   living:   { file: null, shot: 'Living room of a finished Phase I flat' },
   kitchen:  { file: null, shot: 'Kitchen, platform and fittings' },
   bath:     { file: null, shot: 'Bathroom, tiles and fittings' },

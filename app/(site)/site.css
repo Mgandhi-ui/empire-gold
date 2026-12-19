@@ -255,3 +255,11 @@ img{max-width:100%;display:block}
 .g2 figure{margin:0}.g2 figcaption{font-size:14px;color:#AEBBC7;margin-top:10px}
 @media(min-width:1001px){.f8list{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){.g2{grid-template-columns:minmax(0,1fr)}}
+
+.f8tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);margin-top:clamp(40px,5vw,64px)}
+.f8tile{margin:0;background:#16212B;border:1px solid rgba(255,255,255,.1)}
+.f8tile figcaption{padding:18px 20px 22px;display:grid;gap:4px}
+.f8tile figcaption b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,1.8vw,27px);color:#fff}
+.f8tile figcaption .sz{color:var(--ochre);font-weight:600;font-size:16px}
+.f8tile figcaption span:last-child{color:#AEBBC7;font-size:15px}
+@media(max-width:700px){.f8tiles{grid-template-columns:minmax(0,1fr)}}

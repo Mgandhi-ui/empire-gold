@@ -112,15 +112,18 @@ export default async function Home() {
               <div><dt>200+ sq.ft</dt><dd>Society office</dd></div>
             </dl>
             <Floor8 />
-            <div className="f8list">
-              <div><h3>Fitness centre</h3><p>500 sq.ft approx. Cardio machines, weights and a multi-gym.</p></div>
-              <div><h3>Namaz and learning centre</h3><p>600 sq.ft approx. For namaz and learning.</p></div>
-              <div><h3>Society office</h3><p>200+ sq.ft.</p></div>
-              <div><h3>Refuge area</h3><p>580+ sq.ft, covered. A fire-safety standard for every resident.</p></div>
-            </div>
-            <div className="g2 a8row">
-              <figure><Photo k="gym" ratio="16/10" /><figcaption>Fitness centre</figcaption></figure>
-              <figure><Photo k="prayer" ratio="16/10" /><figcaption>Namaz and learning centre</figcaption></figure>
+            <div className="f8tiles">
+              {([
+                ['gym', 'Fitness centre', '500 sq.ft approx.', 'Cardio machines, weights and a multi-gym.'],
+                ['prayer', 'Namaz and learning centre', '600 sq.ft approx.', 'For namaz and learning.'],
+                ['office', 'Society office', '200+ sq.ft', 'For the committee and the running of the building.'],
+                ['refuge', 'Refuge area', '580+ sq.ft, covered', 'A fire-safety standard for every resident.'],
+              ] as const).map(([k, t, a, d]) => (
+                <figure className="f8tile" key={k}>
+                  <Photo k={k} ratio="4/3" />
+                  <figcaption><b>{t}</b><span className="sz">{a}</span><span>{d}</span></figcaption>
+                </figure>
+              ))}
             </div>
             <p className="note">Common amenities for all residents of the building. Areas are approximate. Final layout as per sanctioned plans.</p>
           </div>
