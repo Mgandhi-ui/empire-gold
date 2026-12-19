@@ -99,23 +99,23 @@ export default async function Home() {
           <div className="wrap">
             <div className="intro2">
               <h2>A whole floor for the residents</h2>
-              <p className="lead">The 8th floor is given over to shared amenities, between Phase I and Phase II. Few buildings of this size in Mazgaon have anything like it.</p>
+              <p className="lead">The 8th floor is given over to shared amenities: about 1,100 sq.ft of indoor recreation space, open-to-sky decks and the society office. Few buildings of this size in Mazgaon have anything like it.</p>
             </div>
             <div className="a8">
               <figure className="big"><Photo k="gym" ratio="16/10" /></figure>
               <div className="a8list">
-                <div><h3>Fitness centre</h3><p>A gym for residents, with open-to-sky decks, a short lift ride from every home.</p></div>
-                <div><h3>Kids&apos; recreation</h3><p>An indoor room where children can play safely, inside the building.</p></div>
-                <div><h3>Prayer and gathering</h3><p>The same space is used for namaaz, family functions and society meetings.</p></div>
-                <div><h3>Society office</h3><p>On the same floor, for the building&apos;s day-to-day running.</p></div>
+                <div><h3>Fitness centre <span className="sq">about 500 sq.ft</span></h3><p>A residents&apos; gym with cardio machines, weights and a multi-gym, opening onto an open-to-sky deck.</p></div>
+                <div><h3>Namaz and learning room <span className="sq">about 600 sq.ft</span></h3><p>A carpeted room for daily namaz, and for Quran and other classes for the building&apos;s children.</p></div>
+                <div><h3>Kids&apos; play deck</h3><p>An open-to-sky deck with a 1.2 m parapet, where children can play without leaving the building.</p></div>
+                <div><h3>Society office <span className="sq">215 sq.ft</span></h3><p>A proper office for the society&apos;s committee and the building&apos;s day-to-day running.</p></div>
               </div>
             </div>
             <div className="g3 a8row">
-              <figure><Photo k="kids" ratio="4/3" /><figcaption>Kids&apos; recreation</figcaption></figure>
-              <figure><Photo k="prayer" ratio="4/3" /><figcaption>Prayer and gathering</figcaption></figure>
-              <figure><Photo k="deck" ratio="4/3" /><figcaption>Open-to-sky deck</figcaption></figure>
+              <figure><Photo k="prayer" ratio="4/3" /><figcaption>Namaz and learning room</figcaption></figure>
+              <figure><Photo k="deck" ratio="4/3" /><figcaption>Kids&apos; play deck</figcaption></figure>
+              <figure><Photo k="kids" ratio="4/3" /><figcaption>Classes for children</figcaption></figure>
             </div>
-            <p className="note">Common amenities for all residents of Phase I and Phase II. Final layout as per sanctioned plans.</p>
+            <p className="note">Common amenities for all residents of Phase I and Phase II. Indoor recreation space is built-up area; the society office is carpet area. Final layout as per sanctioned plans.</p>
           </div>
         </section>
 

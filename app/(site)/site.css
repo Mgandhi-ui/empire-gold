@@ -223,3 +223,4 @@ img{max-width:100%;display:block}
 .a8row{margin-top:clamp(12px,1.6vw,20px)}
 .txt{color:var(--slate);text-underline-offset:3px}
 @media(max-width:860px){.amen8 .a8{grid-template-columns:minmax(0,1fr)}}
+.a8list h3 .sq{display:block;font:500 14px/1.4 var(--sans);color:var(--ochre);margin-top:2px;letter-spacing:0}
