@@ -104,7 +104,7 @@ export default async function Home() {
             <div className="a8">
               <figure className="big"><Photo k="gym" ratio="16/10" /></figure>
               <div className="a8list">
-                <div><h3>Fitness centre</h3><p>A gym for residents, with open-to-sky decks, two floors below your home.</p></div>
+                <div><h3>Fitness centre</h3><p>A gym for residents, with open-to-sky decks, a short lift ride from every home.</p></div>
                 <div><h3>Kids&apos; recreation</h3><p>An indoor room where children can play safely, inside the building.</p></div>
                 <div><h3>Prayer and gathering</h3><p>The same space is used for namaaz, family functions and society meetings.</p></div>
                 <div><h3>Society office</h3><p>On the same floor, for the building&apos;s day-to-day running.</p></div>
