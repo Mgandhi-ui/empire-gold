@@ -99,10 +99,11 @@ export default async function Home() {
         <section className="floor8" id="amenities">
           <div className="wrap">
             <div className="f8head">
-              <span className="f8num" aria-hidden="true">8</span>
+              <div className="f8num" aria-hidden="true"><span className="n">8<sup>th</sup></span><span className="w">Floor</span></div>
               <div>
                 <h2>A whole floor that belongs to everyone</h2>
-                <p className="lead">Between Phase I and Phase II, the 8th floor is given to the building: a fitness centre, a namaz and learning centre, the society office and a covered refuge area. A floor like this is rare for a building of this size in Mazgaon.</p>
+                <p className="lead">The entire 8th floor is given to the residents of the building: a fitness centre, a namaz and learning centre, the society office and a covered refuge area.</p>
+                <p className="f8rare">Amenities like these are rare in a building of this size in Mazgaon.</p>
               </div>
             </div>
             <dl className="f8stats">
@@ -121,7 +122,7 @@ export default async function Home() {
               <figure><Photo k="gym" ratio="16/10" /><figcaption>Fitness centre</figcaption></figure>
               <figure><Photo k="prayer" ratio="16/10" /><figcaption>Namaz and learning centre</figcaption></figure>
             </div>
-            <p className="note">Common amenities for all residents of Phase I and Phase II. Areas are approximate. Final layout as per sanctioned plans.</p>
+            <p className="note">Common amenities for all residents of the building. Areas are approximate. Final layout as per sanctioned plans.</p>
           </div>
         </section>
 
