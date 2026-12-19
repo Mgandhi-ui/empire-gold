@@ -40,7 +40,8 @@ img{max-width:100%;display:block}
 .hdr .wrap{display:flex;align-items:center;gap:32px;min-height:70px}
 .logo{font-family:var(--serif);font-size:24px;text-decoration:none;white-space:nowrap;color:var(--ink)}
 .logo i{display:none}
-.nav{display:flex;gap:28px;font-size:15px}
+.nav{display:flex;gap:22px;font-size:14px}
+.nav a{white-space:nowrap}
 .nav a{text-decoration:none;color:var(--muted)}.nav a:hover{color:var(--ink)}
 .rera{margin-left:auto;display:flex;align-items:center;gap:12px;text-align:right}
 .rera small{display:block;font-size:11px;color:var(--muted)}
@@ -48,7 +49,7 @@ img{max-width:100%;display:block}
 .rera span{display:block;font-size:12px;color:var(--muted)}
 .qr{width:54px;height:54px;flex:none;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:9px;text-align:center;line-height:1.15}
 .qr img{width:52px;height:52px}
-@media(max-width:1020px){.nav{display:none}}
+@media(max-width:1180px){.nav{display:none}}
 @media(max-width:520px){.logo{font-size:20px}.rera b{font-size:15px}.rera span{display:none}.qr{width:44px;height:44px}.qr img{width:42px;height:42px}}
 
 /* hero */
