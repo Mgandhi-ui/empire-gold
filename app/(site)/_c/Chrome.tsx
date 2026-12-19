@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { P } from '@/lib/project';
+import MobileNav from './MobileNav';
 
 const hasQr = existsSync(join(process.cwd(), 'public', 'img', 'maharera-qr.png'));
 
@@ -16,7 +17,7 @@ export function Header() {
         </Link>
         <nav className="nav" aria-label="Sections">
           <Link href="/#building">The building</Link>
-          <Link href="/#amenities">8th floor</Link>
+          <Link href="/#amenities">Amenities floor</Link>
           <Link href="/#homes">Homes</Link>
           <Link href="/#floors">Floors</Link>
           <Link href="/#location">Location</Link>
@@ -26,6 +27,7 @@ export function Header() {
           <div className="rera-t"><small>MahaRERA Reg. No.</small><b>{P.rera}</b><span>{P.reraSite}</span></div>
           {hasQr && <img className="qr" src="/img/maharera-qr.png" alt="MahaRERA QR code" />}
         </div>
+        <MobileNav />
       </div>
     </header>
   );
