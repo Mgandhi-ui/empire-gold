@@ -263,3 +263,28 @@ img{max-width:100%;display:block}
 .f8tile figcaption .sz{color:var(--ochre);font-weight:600;font-size:16px}
 .f8tile figcaption span:last-child{color:#AEBBC7;font-size:15px}
 @media(max-width:700px){.f8tiles{grid-template-columns:minmax(0,1fr)}}
+
+/* hero: the whole building, large, feathered into its own sky */
+.hero2{position:relative;overflow:hidden;min-height:calc(100svh - 70px);display:flex;align-items:center;background:linear-gradient(180deg,#A6C3D9 0%,#C8DBE8 38%,#DCE6ED 70%,#E7ECEF 100%)}
+.hero2 picture img{position:absolute;left:max(0px,calc(50vw - 760px));top:0;height:100%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(to right,#000 78%,transparent 99%);mask-image:linear-gradient(to right,#000 78%,transparent 99%)}
+.h2note{position:absolute;left:16px;bottom:12px;font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);z-index:1}
+.h2wrap{position:relative;width:100%;display:flex;justify-content:flex-end}
+.h2copy{width:min(46%,560px);padding:clamp(48px,7vh,96px) 0}
+.hero2 h1{color:var(--ink);font-size:clamp(44px,4.8vw,76px)}
+.h2marks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
+.h2marks li{position:relative;padding:10px 16px 10px 18px;background:rgba(255,255,255,.72);border-left:4px solid var(--ochre);font-weight:600;font-size:clamp(17px,1.3vw,20px);color:var(--ink)}
+.h2types{margin-top:22px;font-family:var(--serif);font-size:clamp(22px,1.9vw,28px);color:var(--ink)}
+.h2book{margin-top:6px;font-size:17px;color:#33414E}
+.hero2 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero2 .btn-line{background:rgba(255,255,255,.6)}
+.h2facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(35,39,43,.18);font-size:15px;color:#3C4A56}
+.h2facts b{color:var(--ink);font-weight:600}
+@media(max-width:1100px) and (min-width:861px){.h2copy{width:52%}.hero2 picture img{left:-6%}}
+@media(max-width:860px){
+  .hero2{display:block;min-height:0;background:var(--paper)}
+  .hero2 picture img{position:static;width:100%;height:auto;-webkit-mask-image:none;mask-image:none}
+  .h2note{top:auto;bottom:auto;position:absolute;left:12px;margin-top:-26px}
+  .h2wrap{display:block}
+  .h2copy{width:auto;padding:28px 0 56px}
+  .h2marks li{background:var(--stone)}
+}

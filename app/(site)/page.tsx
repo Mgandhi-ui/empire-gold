@@ -53,29 +53,33 @@ export default async function Home() {
     <>
       <Header />
       <main>
-        {/* 1. The building as it stands */}
-        <section className="hero">
-          <div className="wrap">
-            <div>
-              <h1>A small home, done properly</h1>
-              <p className="lead">Thirty-five compact homes, 296 to 488 sq.ft, on floors 9 to 15 of Empire Gold on Dockyard Road, Mazgaon. The seven floors below are built and lived in.</p>
+        {/* 1. The building */}
+        <section className="hero2">
+          <picture>
+            <source media="(max-width: 860px)" srcSet="/img/tower-1100.jpg" />
+            <img src={heroPhoto ? `/img/photos/${heroPhoto}` : '/img/tower-2000.jpg'} alt="Empire Gold, a fifteen-storey tower on Dockyard Road, Mazgaon" fetchPriority="high" />
+          </picture>
+          <span className="h2note">{heroPhoto ? 'Empire Gold today.' : 'Artistic impression'}</span>
+          <div className="wrap h2wrap">
+            <div className="h2copy">
+              <h1>Small housing, done right</h1>
+              <ul className="h2marks">
+                <li>Budget-friendly homes in Mazgaon</li>
+                <li>Handed over fully done up, ready to move in</li>
+              </ul>
+              <p className="h2types">1 RK, 1 BHK and jodi options</p>
+              <p className="h2book">Booking now open from the 9th floor up. Limited flats.</p>
               <div className="acts">
                 <a className="btn btn-gold" href={wa('Hi, I would like to know more about Empire Gold, Mazgaon.')} target="_blank" rel="noopener">WhatsApp us</a>
                 <a className="btn btn-line" href="#visit">Book a site visit</a>
               </div>
-              <div className="facts">
-                <span><b>A full amenity floor</b> for residents</span>
-                <span><b>2 minutes</b> to Dockyard Road station</span>
-                <span><b>{left === 35 ? '35 homes' : `${left} of 35`}</b> {left === 35 ? 'in Phase II' : 'still open'}</span>
+              <div className="h2facts">
+                <span><b>15-storey</b> building</span>
+                <span><b>Limited</b> stock</span>
+                <span><b>2 min</b> to Dockyard Road station</span>
                 <span>MahaRERA <b>{P.rera}</b></span>
               </div>
             </div>
-            <figure>
-              {heroPhoto
-                ? <img src={`/img/photos/${heroPhoto}`} alt="Empire Gold on Dockyard Road" fetchPriority="high" />
-                : <img src="/img/tower-1100.jpg" alt="Empire Gold, a fifteen-storey tower with slate, grey and ochre facade panels" fetchPriority="high" />}
-              <figcaption>{heroPhoto ? 'Empire Gold today.' : 'Artistic impression of the completed tower.'}</figcaption>
-            </figure>
           </div>
         </section>
 

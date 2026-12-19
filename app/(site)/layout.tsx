@@ -8,7 +8,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://empiregoldmazgaon.com'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: 'Empire Gold, Mazgaon — 1 RK and 1 BHK homes on Dockyard Road', template: '%s · Empire Gold, Mazgaon' },
-  description: 'Phase II of Empire Gold: 35 homes on floors 9–15 above a built, occupied Phase I. 296–488 sq.ft MahaRERA carpet, 2 minutes from Dockyard Road station. MahaRERA P51900008690.',
+  description: 'Empire Gold, Mazgaon: budget-friendly 1 RK, 1 BHK and jodi homes, handed over fully done up. Booking open from the 9th floor. Limited flats, 2 minutes from Dockyard Road station. MahaRERA P51900008690.',
   openGraph: { type: 'website', siteName: 'Empire Gold', images: ['/og.jpg'], locale: 'en_IN' },
 };
 export const viewport: Viewport = { themeColor: '#FFFFFF', width: 'device-width', initialScale: 1 };

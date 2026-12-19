@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { currentRef } from './Track';
 
-const TYPES = ['1 RK', '1 BHK', '1 BHK (Large)', 'Combination', 'Not sure'];
+const TYPES = ['1 RK', '1 BHK', '1 BHK (Large)', 'Jodi (two flats combined)', 'Not sure'];
 const BUDGETS = ['Under ₹1 Cr', '₹1–1.5 Cr', '₹1.5–2 Cr', 'Above ₹2 Cr', 'Not sure'];
 const VISITS = ['This weekend', 'A weekday', 'Next week', 'Just call me first'];
 
