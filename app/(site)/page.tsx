@@ -75,8 +75,7 @@ export default async function Home() {
               </div>
               <div className="h2facts">
                 <span><b>15-storey</b> building</span>
-                <span><b>Limited</b> stock</span>
-                <span><b>2 min</b> to Dockyard Road station</span>
+                <span><b>Limited stock</b> on sale</span>
                 <span>MahaRERA <b>{P.rera}</b></span>
               </div>
             </div>
