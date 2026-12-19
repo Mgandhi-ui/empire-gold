@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Channel partners', description: 'Bro
 const WHY: [string, string][] = [
   ['Your clients stay yours', 'Register a client in your partner login before the first visit. From that moment the client is recorded against your name.'],
   ['Everything in one login', 'See each client you registered, their visits, the flat they booked and the status of every sale, without calling the office.'],
-  ['A building you can show', 'Phase I is built and occupied. Bring clients to see the lobby, the model flat and the floors going up above.'],
+  ['A building you can show', 'Phase I is built and occupied. Bring clients to see the building, the lobby and the plans.'],
   ['A site office that answers', 'Floor plans, cost sheets and visit slots from one team, on one number, the same day.'],
 ];
 const STEPS = ['Apply below with your MahaRERA agent number.', 'We check it and send your partner login to your email.', 'Register each client in the login before you bring them.', 'Accompany the visit. We handle the paperwork and keep you updated in the login.'];

@@ -81,7 +81,7 @@ export default async function Home() {
             </table>
             <div className="specs" id="specs">{SPECS.map(([a, b]) => <div key={a}><h3>{a}</h3><p>{b}</p></div>)}</div>
             <p className="amen"><b>In the building:</b> {AMENITIES.join(', ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}.</p>
-            <p className="note">The fitness centre and 15th-floor terraces are shared by all residents. Car parking is allotted separately. Material samples and a model flat are at the site office.</p>
+            <p className="note">The fitness centre and 15th-floor terraces are shared by all residents. Car parking is allotted separately.</p>
           </div>
         </section>
 
@@ -118,7 +118,7 @@ export default async function Home() {
           <div className="wrap formgrid">
             <div className="contactlist">
               <h2>Come and see it</h2>
-              <p className="lead">Leave your number and the site office will call to fix a time. A visit takes about thirty minutes: Phase I, the model flat and the floors going up.</p>
+              <p className="lead">Leave your number and the site office will call to fix a time. A visit takes about thirty minutes: the building, the lobby and the plans, with the family that builds it.</p>
               <p style={{ marginTop: 28 }}>{P.address}</p>
               <p>Call <b>{P.phones[0]}</b> or <b>{P.phones[1]}</b></p>
             </div>
