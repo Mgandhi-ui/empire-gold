@@ -125,7 +125,7 @@ export default async function Home() {
                 </figure>
               ))}
             </div>
-            <p className="note">Common amenities for all residents of the building. Areas are approximate. Final layout as per sanctioned plans.</p>
+            <p className="note">Common amenities for all residents of the building. Images are artistic impressions; areas are approximate. Final layout as per sanctioned plans.</p>
           </div>
         </section>
 
