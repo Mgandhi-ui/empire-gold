@@ -1,0 +1,19 @@
+// Real photographs for the website. Drop a file into public/img/photos/ and set its name here;
+// until then each slot shows a labelled placeholder (or, for the hero, the render).
+export type Slot = { file: string | null; shot: string };
+
+export const PHOTOS = {
+  front:    { file: null, shot: 'The building front, from across the road, in daylight' },
+  gate:     { file: null, shot: 'The entrance gate and drive' },
+  lobby:    { file: null, shot: 'The lobby, from the entrance' },
+  lift:     { file: null, shot: 'The lift lobby and lift' },
+  living:   { file: null, shot: 'Living room of a finished Phase I flat' },
+  kitchen:  { file: null, shot: 'Kitchen, platform and fittings' },
+  bath:     { file: null, shot: 'Bathroom, tiles and fittings' },
+  window:   { file: null, shot: 'The view from a window' },
+  station:  { file: null, shot: 'Dockyard Road station, two minutes away' },
+  street:   { file: null, shot: 'Dockyard Road outside the gate' },
+  garden:   { file: null, shot: 'Joseph Baptista Garden next door' },
+} satisfies Record<string, Slot>;
+
+export type PhotoKey = keyof typeof PHOTOS;

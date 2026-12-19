@@ -12,7 +12,7 @@ export function Header() {
       <div className="wrap">
         <Link className="logo" href="/">Empire Gold</Link>
         <nav className="nav" aria-label="Sections">
-          <Link href="/#homes">Homes</Link><Link href="/#floors">Floors</Link><Link href="/#built">Specifications</Link>
+          <Link href="/#building">The building</Link><Link href="/#homes">Homes</Link><Link href="/#floors">Floors</Link>
           <Link href="/#location">Location</Link><Link href="/partners">Brokers</Link><Link href="/#visit">Visit</Link>
         </nav>
         <div className="rera" aria-label={`MahaRERA registration ${P.rera}`}>
