@@ -29,7 +29,7 @@ export const SPECS: [string, string][] = [
 ];
 
 export const AMENITIES = ['Grand lobby with designer entrance gate', 'Automated puzzle car parking', 'Visitor parking', 'Landscaped garden on natural ground',
-  'Fitness centre on the 8th floor', 'Society office'];
+  'An amenity floor on the 8th: fitness centre, kids’ recreation, prayer and gathering room, society office'];
 
 export const HOMES = [
   { type: '1 RK', sizes: '252–298', img: '/img/rk.jpg', line: 'A first home or a rental investment in South Mumbai.', rooms: 'One room, kitchen, toilet with shower' },

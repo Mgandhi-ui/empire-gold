@@ -40,7 +40,7 @@ export default function Floors({ flats }: { flats: Flat[] }) {
           </details>
         );
       })}
-      <div className="fl p1"><div className="row"><span className="bar" aria-hidden="true" /><span className="n">8</span><span>Refuge floor, with the fitness centre and the society office.</span></div></div>
+      <div className="fl p1"><div className="row"><span className="bar" aria-hidden="true" /><span className="n">8</span><span><a className="txt" href="#amenities">The amenity floor</a>: fitness centre, kids&apos; recreation, prayer and gathering room, society office.</span></div></div>
       <div className="fl p1"><div className="row"><span className="bar" aria-hidden="true" /><span className="n">1–7</span><span>Phase I. Built, sold and lived in.</span></div></div>
     </div>
   );

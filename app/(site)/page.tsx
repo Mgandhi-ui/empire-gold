@@ -64,6 +64,7 @@ export default async function Home() {
                 <a className="btn btn-line" href="#visit">Book a site visit</a>
               </div>
               <div className="facts">
+                <span><b>A full amenity floor</b> for residents</span>
                 <span><b>2 minutes</b> to Dockyard Road station</span>
                 <span><b>{left === 35 ? '35 homes' : `${left} of 35`}</b> {left === 35 ? 'in Phase II' : 'still open'}</span>
                 <span>MahaRERA <b>{P.rera}</b></span>
@@ -93,7 +94,32 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 3. Inside a finished home */}
+        {/* 3. The amenity floor */}
+        <section className="band amen8" id="amenities">
+          <div className="wrap">
+            <div className="intro2">
+              <h2>A whole floor for the residents</h2>
+              <p className="lead">The 8th floor is given over to shared amenities, between Phase I and Phase II. Few buildings of this size in Mazgaon have anything like it.</p>
+            </div>
+            <div className="a8">
+              <figure className="big"><Photo k="gym" ratio="16/10" /></figure>
+              <div className="a8list">
+                <div><h3>Fitness centre</h3><p>A gym for residents, with open-to-sky decks, two floors below your home.</p></div>
+                <div><h3>Kids&apos; recreation</h3><p>An indoor room where children can play safely, inside the building.</p></div>
+                <div><h3>Prayer and gathering</h3><p>The same space is used for namaaz, family functions and society meetings.</p></div>
+                <div><h3>Society office</h3><p>On the same floor, for the building&apos;s day-to-day running.</p></div>
+              </div>
+            </div>
+            <div className="g3 a8row">
+              <figure><Photo k="kids" ratio="4/3" /><figcaption>Kids&apos; recreation</figcaption></figure>
+              <figure><Photo k="prayer" ratio="4/3" /><figcaption>Prayer and gathering</figcaption></figure>
+              <figure><Photo k="deck" ratio="4/3" /><figcaption>Open-to-sky deck</figcaption></figure>
+            </div>
+            <p className="note">Common amenities for all residents of Phase I and Phase II. Final layout as per sanctioned plans.</p>
+          </div>
+        </section>
+
+        {/* 4. Inside a finished home */}
         <section className="band" id="inside">
           <div className="wrap">
             <div className="intro2">
@@ -109,7 +135,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 4. The Phase II homes */}
+        {/* 5. The Phase II homes */}
         <section className="band stone" id="homes">
           <div className="wrap">
             <div className="homes-intro">
@@ -162,7 +188,7 @@ export default async function Home() {
             <h2>What it is built with</h2>
             <div className="specs">{SPECS.map(([a, b]) => <div key={a}><h3>{a}</h3><p>{b}</p></div>)}</div>
             <p className="amen"><b>In the building:</b> {AMENITIES.join(', ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}.</p>
-            <p className="note">The fitness centre on the 8th floor is a common amenity shared by all residents. Car parking is allotted separately.</p>
+            <p className="note">The 8th-floor amenities are common to all residents. Car parking is allotted separately.</p>
           </div>
         </section>
 

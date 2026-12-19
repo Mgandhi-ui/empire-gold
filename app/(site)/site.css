@@ -211,3 +211,14 @@ img{max-width:100%;display:block}
   .g4 .big{grid-column:1/3;grid-row:auto}
   .g4 .big .ph{aspect-ratio:4/3!important}
 }
+
+/* the amenity floor */
+.amen8 .a8{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.amen8 .a8 figure{margin:0}
+.a8list div{padding:18px 0;border-top:1px solid var(--line)}
+.a8list div:first-child{border-top:0;padding-top:0}
+.a8list h3{font-size:clamp(20px,1.6vw,24px)}
+.a8list p{margin-top:6px;color:var(--muted);font-size:16px}
+.a8row{margin-top:clamp(12px,1.6vw,20px)}
+.txt{color:var(--slate);text-underline-offset:3px}
+@media(max-width:860px){.amen8 .a8{grid-template-columns:minmax(0,1fr)}}
