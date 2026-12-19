@@ -103,12 +103,12 @@ export default async function Home() {
               <div>
                 <h2>A whole floor that belongs to everyone</h2>
                 <p className="lead">The entire 8th floor is given to the residents of the building: a fitness centre, a namaz and learning centre, the society office and a covered refuge area.</p>
-                <p className="f8rare">Amenities like these are rare in a building of this size in Mazgaon.</p>
+                <p className="f8rare">An entire floor of amenities is almost unheard of in a building this size in Mazgaon.</p>
               </div>
             </div>
             <dl className="f8stats">
               <div><dt>1,100+ sq.ft</dt><dd>Recreation space</dd></div>
-              <div><dt>580 sq.ft</dt><dd>Covered refuge area</dd></div>
+              <div><dt>580+ sq.ft</dt><dd>Covered refuge area</dd></div>
               <div><dt>200+ sq.ft</dt><dd>Society office</dd></div>
             </dl>
             <Floor8 />
@@ -116,7 +116,7 @@ export default async function Home() {
               <div><h3>Fitness centre</h3><p>500 sq.ft approx. Cardio machines, weights and a multi-gym.</p></div>
               <div><h3>Namaz and learning centre</h3><p>600 sq.ft approx. For namaz and learning.</p></div>
               <div><h3>Society office</h3><p>200+ sq.ft.</p></div>
-              <div><h3>Refuge area</h3><p>580 sq.ft, covered. A fire-safety standard for every resident.</p></div>
+              <div><h3>Refuge area</h3><p>580+ sq.ft, covered. A fire-safety standard for every resident.</p></div>
             </div>
             <div className="g2 a8row">
               <figure><Photo k="gym" ratio="16/10" /><figcaption>Fitness centre</figcaption></figure>

@@ -16,7 +16,7 @@ export default function Floor8() {
         </defs>
         {/* refuge */}
         <rect x="1" y="30" width="54" height="121" fill="url(#hatch)" stroke="rgba(255,255,255,.55)" strokeWidth=".8" />
-        <T x={28} y={86} a="Refuge area" b="580 sq.ft, covered" s={6.2} />
+        <T x={28} y={86} a="Refuge area" b="580+ sq.ft, covered" s={6.2} />
         {/* private flat (not promoted) */}
         <rect x="31" y="1" width="48" height="47" fill="#2A3A4A" stroke="#1E2B38" strokeWidth="1" />
         {/* society office */}
