@@ -9,7 +9,7 @@ export const PHOTOS = {
   lift:     { file: null, shot: 'The lift lobby and lift' },
   gym:      { file: null, shot: 'Fitness centre on the 8th floor (artistic impression to come)' },
   kids:     { file: null, shot: 'The same room set for children’s classes (artistic impression to come)' },
-  prayer:   { file: null, shot: 'The same room set for namaaz (artistic impression to come)' },
+  prayer:   { file: null, shot: 'Namaz and learning room (artistic impression to come)' },
   deck:     { file: null, shot: 'Open-to-sky deck for kids’ play (artistic impression to come)' },
   living:   { file: null, shot: 'Living room of a finished Phase I flat' },
   kitchen:  { file: null, shot: 'Kitchen, platform and fittings' },
