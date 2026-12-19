@@ -224,3 +224,26 @@ img{max-width:100%;display:block}
 .txt{color:var(--slate);text-underline-offset:3px}
 @media(max-width:860px){.amen8 .a8{grid-template-columns:minmax(0,1fr)}}
 .a8list h3 .sq{display:block;font:500 14px/1.4 var(--sans);color:var(--ochre);margin-top:2px;letter-spacing:0}
+
+/* the 8th floor: the one loud section on the page */
+.floor8{background:#1E2B38;color:#fff;padding:clamp(88px,11vw,160px) 0;position:relative;overflow:hidden}
+.floor8 .ph-empty{background:#2A3A4A}.floor8 .ph-empty span{color:#8EA0B0}.floor8 .ph-empty b{color:#C7D2DC}
+.f8head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.f8num{font-family:var(--serif);font-size:clamp(180px,24vw,340px);line-height:.8;color:var(--ochre);letter-spacing:-.04em}
+.floor8 h2{font-size:clamp(36px,4.4vw,64px);max-width:14ch}
+.floor8 .lead{color:#C2CDD7;max-width:52ch}
+.f8stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:clamp(48px,6vw,80px) 0 clamp(40px,5vw,64px);border-top:1px solid rgba(255,255,255,.18)}
+.f8stats div{padding:22px 24px 0 0}
+.f8stats dt{font-family:var(--serif);font-size:clamp(34px,3.6vw,52px);line-height:1;color:#fff}
+.f8stats dd{margin:10px 0 0;color:#AEBBC7;font-size:15px}
+.f8{margin:0;background:#16212B;padding:clamp(16px,3vw,40px)}
+.f8 svg{width:100%;height:auto;display:block}
+.f8 figcaption{font-size:13px;color:#8EA0B0;margin-top:14px}
+.f8list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,64px)}
+.f8list div{border-top:2px solid var(--ochre);padding-top:16px}
+.f8list h3{font-size:20px;color:#fff}
+.f8list p{margin-top:8px;color:#AEBBC7;font-size:15px}
+.floor8 .g3 figcaption{color:#AEBBC7}
+.floor8 .note{color:#8EA0B0}
+@media(max-width:1000px){.f8list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.f8head{grid-template-columns:minmax(0,1fr)}.f8num{font-size:160px}.f8stats{grid-template-columns:minmax(0,1fr)}.f8stats div{padding:18px 0 14px;border-bottom:1px solid rgba(255,255,255,.12)}.f8list{grid-template-columns:minmax(0,1fr)}}

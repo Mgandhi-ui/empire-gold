@@ -6,6 +6,7 @@ import { PHOTOS } from '@/lib/photos';
 import { Header, Footer } from './_c/Chrome';
 import Floors from './_c/Floors';
 import Photo from './_c/Photo';
+import Floor8 from './_c/Floor8';
 import EnquiryForm from './_c/EnquiryForm';
 
 export const revalidate = 300; // refresh booked flats and updates every 5 minutes
@@ -95,27 +96,34 @@ export default async function Home() {
         </section>
 
         {/* 3. The amenity floor */}
-        <section className="band amen8" id="amenities">
+        <section className="floor8" id="amenities">
           <div className="wrap">
-            <div className="intro2">
-              <h2>A whole floor for the residents</h2>
-              <p className="lead">The 8th floor is given over to shared amenities: about 1,100 sq.ft of indoor recreation space, open-to-sky decks and the society office. Few buildings of this size in Mazgaon have anything like it.</p>
-            </div>
-            <div className="a8">
-              <figure className="big"><Photo k="gym" ratio="16/10" /></figure>
-              <div className="a8list">
-                <div><h3>Fitness centre <span className="sq">about 500 sq.ft</span></h3><p>A residents&apos; gym with cardio machines, weights and a multi-gym, opening onto an open-to-sky deck.</p></div>
-                <div><h3>Namaz and learning room <span className="sq">about 600 sq.ft</span></h3><p>A carpeted room for daily namaz, and for Quran and other classes for the building&apos;s children.</p></div>
-                <div><h3>Kids&apos; play deck</h3><p>An open-to-sky deck with a 1.2 m parapet, where children can play without leaving the building.</p></div>
-                <div><h3>Society office <span className="sq">215 sq.ft</span></h3><p>A proper office for the society&apos;s committee and the building&apos;s day-to-day running.</p></div>
+            <div className="f8head">
+              <span className="f8num" aria-hidden="true">8</span>
+              <div>
+                <h2>A whole floor that belongs to everyone</h2>
+                <p className="lead">Between Phase I and Phase II, the 8th floor has no flats for sale. It is given to the building: a gym, a namaz and learning room, a play deck for children, the society office and a covered refuge area. You will not find a floor like it in a building this size in Mazgaon.</p>
               </div>
             </div>
+            <dl className="f8stats">
+              <div><dt>1,100 sq.ft</dt><dd>indoor recreation space</dd></div>
+              <div><dt>580 sq.ft</dt><dd>covered refuge area, a fire-safety standard</dd></div>
+              <div><dt>215 sq.ft</dt><dd>society office</dd></div>
+            </dl>
+            <Floor8 />
+            <div className="f8list">
+              <div><h3>Fitness centre</h3><p>About 500 sq.ft: cardio machines, weights and a multi-gym, opening onto an open-to-sky deck.</p></div>
+              <div><h3>Namaz and learning room</h3><p>About 600 sq.ft, carpeted: daily namaz, and Quran and other classes for the building&apos;s children.</p></div>
+              <div><h3>Kids&apos; play deck</h3><p>Open to the sky with a 1.2 m parapet, so children can play without leaving the building.</p></div>
+              <div><h3>Society office</h3><p>215 sq.ft for the committee and the building&apos;s day-to-day running.</p></div>
+              <div><h3>Refuge area</h3><p>580 sq.ft, covered and tiled, kept clear as a safe place for every resident in an emergency.</p></div>
+            </div>
             <div className="g3 a8row">
+              <figure><Photo k="gym" ratio="4/3" /><figcaption>Fitness centre</figcaption></figure>
               <figure><Photo k="prayer" ratio="4/3" /><figcaption>Namaz and learning room</figcaption></figure>
               <figure><Photo k="deck" ratio="4/3" /><figcaption>Kids&apos; play deck</figcaption></figure>
-              <figure><Photo k="kids" ratio="4/3" /><figcaption>Classes for children</figcaption></figure>
             </div>
-            <p className="note">Common amenities for all residents of Phase I and Phase II. Indoor recreation space is built-up area; the society office is carpet area. Final layout as per sanctioned plans.</p>
+            <p className="note">Common amenities for all residents of Phase I and Phase II. The 1,100 sq.ft is built-up area; the society office is carpet area. Final layout as per sanctioned plans.</p>
           </div>
         </section>
 
