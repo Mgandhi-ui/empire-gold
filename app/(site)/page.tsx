@@ -89,7 +89,7 @@ export default async function Home() {
               <h2>Walk in before you decide</h2>
               <p className="lead">Phase I is built, sold and occupied. You can stand in the lobby, take the lift and see how the building is kept, before you pay anything.</p>
             </div>
-            <p className="claim"><strong>A private, gated compound.</strong> Most buildings around Dockyard Road open straight onto the street. Empire Gold has its own drive, parking and greenery behind the gate.</p>
+            <p className="claim"><strong>A private, gated compound.</strong> Your own drive, parking and greenery behind the gate, a quiet space set back from the street.</p>
             <div className="g3 g6">
               <figure><Photo k="drive" ratio="3/4" alt="The private paved compound inside the Empire Gold gate" /><figcaption>The private compound</figcaption></figure>
               <figure><Photo k="gate" ratio="3/4" alt="Palms and lawn inside the compound" /><figcaption>Parking and greenery, inside the gate</figcaption></figure>
