@@ -1,4 +1,4 @@
-// The floor directory: Phase II floors 15 down to 9, then the 8th (amenities), each opening to its homes and plan. Floors 1–7 sit below as one row.
+// The floor directory: Floors 15 down to 9, then the 8th (amenities), each opening to its homes and plan. Floors 1–7 sit below as one row.
 import { planFor } from '@/lib/project';
 
 type Flat = { no: string; floor: number; type: string; sqft: number; booked: boolean };
@@ -41,7 +41,7 @@ export default function Floors({ flats }: { flats: Flat[] }) {
         );
       })}
       <div className="fl p1"><div className="row"><span className="bar" aria-hidden="true" /><span className="n">8</span><span><a className="txt" href="#amenities">The amenity floor</a>: fitness centre, namaz and learning centre, society office, refuge area.</span></div></div>
-      <div className="fl p1"><div className="row"><span className="bar" aria-hidden="true" /><span className="n">1–7</span><span>Phase I. Built, sold and lived in.</span></div></div>
+      <div className="fl p1"><div className="row"><span className="bar" aria-hidden="true" /><span className="n">1–7</span><span>Built, sold and lived in.</span></div></div>
     </div>
   );
 }

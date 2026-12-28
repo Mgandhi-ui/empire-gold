@@ -16,7 +16,7 @@ export const PHOTOS = {
   deck:     { file: null, shot: 'Open-to-sky deck for kids’ play (artistic impression to come)' },
   office:   { file: 'amenity-office.jpg', shot: 'Society office, artistic impression' },
   refuge:   { file: 'amenity-refuge.jpg', shot: 'Covered refuge area, artistic impression' },
-  living:   { file: null, shot: 'Living room of a finished Phase I flat' },
+  living:   { file: null, shot: 'Living room of a finished flat' },
   kitchen:  { file: null, shot: 'Kitchen, platform and fittings' },
   bath:     { file: null, shot: 'Bathroom, tiles and fittings' },
   window:   { file: null, shot: 'The view from a window' },

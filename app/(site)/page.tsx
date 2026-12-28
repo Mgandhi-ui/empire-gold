@@ -87,7 +87,7 @@ export default async function Home() {
           <div className="wrap">
             <div className="intro2">
               <h2>Walk in before you decide</h2>
-              <p className="lead">Phase I is built, sold and occupied. You can stand in the lobby, take the lift and see how the building is kept, before you pay anything.</p>
+              <p className="lead">Floors 1 to 7 are built, sold and lived in. You can stand in the lobby, take the lift and see how the building is kept, before you pay anything.</p>
             </div>
             <p className="claim"><strong>A private, gated compound.</strong> Your own drive, parking and greenery behind the gate, a quiet space set back from the street.</p>
             <div className="g3 g6">
@@ -134,27 +134,11 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 4. Inside a finished home */}
-        <section className="band" id="inside">
-          <div className="wrap">
-            <div className="intro2">
-              <h2>Inside a finished home</h2>
-              <p className="lead">A home in Phase I, as its owners live in it: the rooms, the kitchen platform, the bathroom fittings and the light through the windows.</p>
-            </div>
-            <div className="g4">
-              <figure className="big"><Photo k="living" ratio="4/3" /><figcaption>Living room</figcaption></figure>
-              <figure><Photo k="kitchen" ratio="4/3" /><figcaption>Kitchen</figcaption></figure>
-              <figure><Photo k="bath" ratio="4/3" /><figcaption>Bathroom</figcaption></figure>
-              <figure><Photo k="window" ratio="4/3" /><figcaption>From the window</figcaption></figure>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. The Phase II homes */}
+        {/* 4. The homes */}
         <section className="band stone" id="homes">
           <div className="wrap">
             <div className="homes-intro">
-              <h2>Phase II homes, planned to the last foot</h2>
+              <h2>Homes planned to the last foot</h2>
               <p className="lead" style={{ marginTop: 0 }}>Every home is compact. What matters is how the space is used: rooms you can actually furnish, a kitchen of its own, and the bath and WC split so two people can get ready at once.</p>
             </div>
             {HOMES.map((h, i) => (

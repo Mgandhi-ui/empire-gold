@@ -35,10 +35,10 @@ export const HOMES = [
   { type: '1 RK', sizes: '252–298', img: '/img/rk.jpg', line: 'A first home or a rental investment in South Mumbai.', rooms: 'One room, kitchen, toilet with shower' },
   { type: '1 BHK', sizes: '419–442', img: '/img/bhk.jpg', line: 'For couples and small families.', rooms: 'Living and dining, bedroom with attached toilet, common toilet, kitchen' },
   { type: '1 BHK (Large)', sizes: '488', img: '/img/bhkl.jpg', line: 'The roomiest layout on the typical floors, 9th to 14th.', rooms: 'Larger living and bedroom, attached and common toilets, kitchen' },
-  { type: '1.5 BHK', sizes: '621', img: '/img/plan8.jpg', line: 'The single largest home in Phase II, on the 8th floor. Adjacent homes can also combine into a 2 or 3 BHK.', rooms: 'Living, bedroom and an extra half room; see the 8th-floor plan' },
+  { type: '1.5 BHK', sizes: '621', img: '/img/plan8.jpg', line: 'The single largest home, on the 8th floor. Adjacent homes can also combine into a 2 or 3 BHK.', rooms: 'Living, bedroom and an extra half room; see the 8th-floor plan' },
 ];
 
-/** The Phase II homes per the revised plan (Dec 2026): floors 9 to 15 all follow the typical layout.
+/** The homes on sale per the revised plan (Dec 2026): floors 9 to 15 all follow the typical layout.
  *  The 8th floor holds the refuge area, the fitness centre and the society office. */
 export const FLATS: { no: string; floor: number; type: string; sqft: number }[] = [9, 10, 11, 12, 13, 14, 15].flatMap((f) => [
   { no: `${f}01`, floor: f, type: '1 RK', sqft: 298 }, { no: `${f}02`, floor: f, type: '1 RK', sqft: 298 },
