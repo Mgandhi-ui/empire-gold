@@ -27,14 +27,14 @@ export default function Floors({ flats }: { flats: Flat[] }) {
               <div>
                 <ul className="homes">
                   {homes.map((h) => (
-                    <li key={h.no} className={h.booked ? 'sold' : ''}><b>Flat {h.no}{dock(h) && <i className="dk" title="Mazagon Dock side" />}</b><span>{h.type}, {h.sqft} sq.ft usable</span></li>
+                    <li key={h.no} className={h.booked ? 'sold' : ''}><b>Flat {h.no}{dock(h) && <i className="dk" title="Mazagon Dock side" />}</b><span>{h.type}, {h.sqft} sq.ft RERA carpet</span></li>
                   ))}
                 </ul>
                 {NOTE[n] && <p className="cap" style={{ marginTop: 14 }}>{NOTE[n]}</p>}
               </div>
               <div>
                 <img src={planFor(n)} alt={`Floor plan of the ${ord(n)} floor`} loading="lazy" />
-                <p className="cap">Sizes are usable space, as printed on the architect&apos;s drawing. MahaRERA carpet area is given in the registration and the agreement for sale.</p>
+                <p className="cap">Sizes are RERA carpet area. Usable space for each layout, as printed on the architect&apos;s drawing, is shown under Homes.</p>
               </div>
             </div>
           </details>

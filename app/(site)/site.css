@@ -343,3 +343,5 @@ img{max-width:100%;display:block}
 /* five photos: three on top, two wider below */
 @media(min-width:861px){.g6{grid-template-columns:repeat(6,minmax(0,1fr))}.g6 figure{grid-column:span 2}.g6 figure:nth-child(n+4){grid-column:span 3}.g6 figure:nth-child(n+4) .ph{aspect-ratio:4/3!important}}
 @media(max-width:860px){.g6 figure:first-child{grid-column:1/3}.g6 figure:first-child .ph{aspect-ratio:4/3!important}}
+.rooms li.tot{border-top:1px solid var(--ink);font-weight:600;margin-top:4px;padding-top:10px}
+.rooms li.tot span{color:var(--ink)}
