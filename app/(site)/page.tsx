@@ -27,22 +27,22 @@ const wa = (text: string) => `https://wa.me/${P.whatsapp}?text=${encodeURICompon
 // Room sizes are read off the architect's drawings, in metres.
 type Home = { key: string; name: string; size: string; usable: string; plan: string; alt: string; line: string; rooms: [string, string][]; where: string; dock?: boolean };
 const HOMES: Home[] = [
-  { key: '1bhk', name: '1 BHK', size: '442 sq.ft RERA carpet', usable: '401 sq.ft', plan: '/img/flat-04.jpg', alt: 'Plan of flat 04, a 1 BHK',
-    line: 'A living room long enough for a sofa and a dining table, a bedroom of its own, and the bath and WC kept separate.',
-    rooms: [['Living', '5.40 × 3.05 m'], ['Bedroom', '2.75 × 2.90 m'], ['Kitchen', '2.10 × 3.05 m'], ['Bath', '1.50 × 1.50 m'], ['WC', '0.90 × 1.50 m']],
-    where: 'Flat 04 on floors 9 to 15, on the Mazagon Dock side.', dock: true },
-  { key: '1bhk-large', name: '1 BHK large', size: '488 sq.ft RERA carpet', usable: '444 sq.ft', plan: '/img/flat-03.jpg', alt: 'Plan of flat 03, the larger 1 BHK',
-    line: 'The roomiest layout on the typical floors: a deep living room, a bedroom over four metres long and two toilets.',
-    rooms: [['Living', '2.74 × 5.70 m'], ['Bedroom', '2.75 × 4.33 m'], ['Kitchen', '2.52 × 1.93 m'], ['Toilet', '2.68 × 1.22 m'], ['Toilet', '2.53 × 1.20 m']],
-    where: 'Flat 03 on floors 9 to 15.' },
-  { key: '1rk-05', name: '1 RK', size: '296 sq.ft RERA carpet', usable: '269 sq.ft', plan: '/img/flat-05.jpg', alt: 'Plan of flat 05, a 1 RK',
-    line: 'One good-sized room with a kitchen big enough to eat in, and the bath and WC kept separate.',
-    rooms: [['Room', '2.90 × 4.07 m'], ['Kitchen', '2.75 × 2.90 m'], ['Bath', '1.20 × 1.50 m'], ['WC', '0.90 × 1.50 m']],
-    where: 'Flat 05 on floors 9 to 15, on the Mazagon Dock side.', dock: true },
   { key: '1rk-01', name: '1 RK', size: '298 sq.ft RERA carpet', usable: '271 sq.ft', plan: '/img/flat-01.jpg', alt: 'Plan of flat 01, a 1 RK',
     line: 'A wide main room, a separate kitchen, and the bath and WC kept apart.',
     rooms: [['Room', '4.40 × 3.05 m'], ['Kitchen', '2.10 × 2.90 m'], ['Bath', '1.50 × 1.20 m'], ['WC', '0.90 × 1.20 m']],
     where: 'Flats 01 and 02 on floors 9 to 15.' },
+  { key: '1bhk-large', name: '1 BHK large', size: '488 sq.ft RERA carpet', usable: '444 sq.ft', plan: '/img/flat-03.jpg', alt: 'Plan of flat 03, the larger 1 BHK',
+    line: 'The roomiest layout on the typical floors: a deep living room, a bedroom over four metres long and two toilets.',
+    rooms: [['Living', '2.74 × 5.70 m'], ['Bedroom', '2.75 × 4.33 m'], ['Kitchen', '2.52 × 1.93 m'], ['Toilet', '2.68 × 1.22 m'], ['Toilet', '2.53 × 1.20 m']],
+    where: 'Flat 03 on floors 9 to 15.' },
+  { key: '1bhk', name: '1 BHK', size: '442 sq.ft RERA carpet', usable: '401 sq.ft', plan: '/img/flat-04.jpg', alt: 'Plan of flat 04, a 1 BHK',
+    line: 'A living room long enough for a sofa and a dining table, a bedroom of its own, and the bath and WC kept separate.',
+    rooms: [['Living', '5.40 × 3.05 m'], ['Bedroom', '2.75 × 2.90 m'], ['Kitchen', '2.10 × 3.05 m'], ['Bath', '1.50 × 1.50 m'], ['WC', '0.90 × 1.50 m']],
+    where: 'Flat 04 on floors 9 to 15, on the Mazagon Dock side.', dock: true },
+  { key: '1rk-05', name: '1 RK', size: '296 sq.ft RERA carpet', usable: '269 sq.ft', plan: '/img/flat-05.jpg', alt: 'Plan of flat 05, a 1 RK',
+    line: 'One good-sized room with a kitchen big enough to eat in, and the bath and WC kept separate.',
+    rooms: [['Room', '2.90 × 4.07 m'], ['Kitchen', '2.75 × 2.90 m'], ['Bath', '1.20 × 1.50 m'], ['WC', '0.90 × 1.50 m']],
+    where: 'Flat 05 on floors 9 to 15, on the Mazagon Dock side.', dock: true },
 ];
 
 export default async function Home() {
