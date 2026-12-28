@@ -40,10 +40,11 @@ export const HOMES = [
 
 /** The homes on sale per the revised plan (Dec 2026): floors 9 to 15 all follow the typical layout.
  *  The 8th floor holds the refuge area, the fitness centre and the society office. */
+// sqft = usable space: the BMC carpet area (C.A.) printed on the 14 Dec 2026 drawing, converted from sq.m.
 export const FLATS: { no: string; floor: number; type: string; sqft: number }[] = [9, 10, 11, 12, 13, 14, 15].flatMap((f) => [
-  { no: `${f}01`, floor: f, type: '1 RK', sqft: 298 }, { no: `${f}02`, floor: f, type: '1 RK', sqft: 298 },
-  { no: `${f}03`, floor: f, type: '1 BHK (Large)', sqft: 488 }, { no: `${f}04`, floor: f, type: '1 BHK', sqft: 442 },
-  { no: `${f}05`, floor: f, type: '1 RK', sqft: 296 },
+  { no: `${f}01`, floor: f, type: '1 RK', sqft: 271 }, { no: `${f}02`, floor: f, type: '1 RK', sqft: 271 },
+  { no: `${f}03`, floor: f, type: '1 BHK (Large)', sqft: 444 }, { no: `${f}04`, floor: f, type: '1 BHK', sqft: 401 },
+  { no: `${f}05`, floor: f, type: '1 RK', sqft: 269 },
 ]);
 
 export const planFor = (_floor: number) => '/img/plan.jpg';

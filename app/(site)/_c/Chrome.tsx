@@ -39,7 +39,7 @@ export function Footer() {
       <div className="wrap">
         <div className="r">MahaRERA Registration No. {P.rera} · {P.reraSite}</div>
         <p>Empire Gold, {P.address} · {P.phones.join(' · ')}</p>
-        <p>Promoter: {P.developer}. This website is for information only and is not an offer, an invitation to offer or a contract. Areas are MahaRERA carpet areas. Images and layouts are artistic impressions; furniture, appliances and décor are not included. The 8th-floor amenities are common to all residents, not part of any flat. Specifications and availability may change; the registered agreement for sale prevails.</p>
+        <p>Promoter: {P.developer}. This website is for information only and is not an offer, an invitation to offer or a contract. Usable space is the carpet area printed on the architect&apos;s drawings; the MahaRERA carpet area of each flat is stated in the registration and the agreement for sale. Images and layouts are artistic impressions; furniture, appliances and décor are not included. The 8th-floor amenities are common to all residents, not part of any flat. Specifications and availability may change; the registered agreement for sale prevails.</p>
         <p><Link href="/privacy">Privacy</Link> &nbsp; <Link href="/partners">Channel partners</Link> &nbsp; <a href="https://back.empiregoldmazgaon.com/login">Partner and buyer login</a></p>
       </div>
     </footer>
