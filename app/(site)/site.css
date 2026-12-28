@@ -332,3 +332,8 @@ img{max-width:100%;display:block}
   .hero2 h1{font-size:36px}
   .f8num .n{font-size:130px}
 }
+
+/* six-photo walk-in grid */
+.g6{row-gap:clamp(20px,2.4vw,32px)}
+.g6note{margin-top:20px;font-size:13px;color:var(--muted)}
+@media(max-width:860px){.g6 figure:first-child{grid-column:auto}}

@@ -4,9 +4,12 @@ export type Slot = { file: string | null; shot: string };
 
 export const PHOTOS = {
   front:    { file: null, shot: 'The building front, from across the road, in daylight' },
-  gate:     { file: null, shot: 'The entrance gate and drive' },
-  lobby:    { file: null, shot: 'The lobby, from the entrance' },
-  lift:     { file: null, shot: 'The lift lobby and lift' },
+  gate:     { file: 'eg-garden-1.jpg', shot: 'The compound garden, retouched photo' },
+  drive:    { file: 'eg-garden-2.jpg', shot: 'The drive and parking, retouched photo' },
+  entrance: { file: 'eg-entrance.jpg', shot: 'The entrance, retouched photo' },
+  lobby:    { file: 'eg-lobby-1.jpg', shot: 'The lobby, retouched photo' },
+  lobby2:   { file: 'eg-lobby-2.jpg', shot: 'Lobby seating, retouched photo' },
+  lift:     { file: 'eg-lift-1.jpg', shot: 'The lift lobby, retouched photo' },
   gym:      { file: 'amenity-gym.jpg', shot: 'Fitness centre on the 8th floor, artistic impression' },
   kids:     { file: null, shot: 'The same room set for children’s classes (artistic impression to come)' },
   prayer:   { file: 'amenity-namaz.jpg', shot: 'Namaz and learning centre, artistic impression' },

@@ -89,11 +89,15 @@ export default async function Home() {
               <h2>Walk in before you decide</h2>
               <p className="lead">Phase I is built, sold and occupied. You can stand in the lobby, take the lift and see how the building is kept, before you pay anything.</p>
             </div>
-            <div className="g3">
-              <figure><Photo k="gate" ratio="3/4" /><figcaption>The entrance</figcaption></figure>
-              <figure><Photo k="lobby" ratio="3/4" /><figcaption>The lobby</figcaption></figure>
-              <figure><Photo k="lift" ratio="3/4" /><figcaption>The lift lobby</figcaption></figure>
+            <div className="g3 g6">
+              <figure><Photo k="gate" ratio="3/4" alt="Garden with palm trees in the Empire Gold compound" /><figcaption>The compound garden</figcaption></figure>
+              <figure><Photo k="drive" ratio="3/4" alt="Paved drive and parking beside the building" /><figcaption>The drive and parking</figcaption></figure>
+              <figure><Photo k="entrance" ratio="3/4" alt="Marble-clad entrance with glass door" /><figcaption>The entrance</figcaption></figure>
+              <figure><Photo k="lobby" ratio="3/4" alt="Lobby with marble floor and timber ceiling" /><figcaption>The lobby</figcaption></figure>
+              <figure><Photo k="lobby2" ratio="3/4" alt="Seating in the lobby" /><figcaption>Lobby seating</figcaption></figure>
+              <figure><Photo k="lift" ratio="3/4" alt="Lift lobby with two lifts" /><figcaption>The lift lobby</figcaption></figure>
             </div>
+            <p className="note g6note">Photographs of the building as it stands today, retouched to remove the construction netting and clutter.</p>
           </div>
         </section>
 
