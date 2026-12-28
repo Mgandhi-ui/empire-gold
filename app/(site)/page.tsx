@@ -150,7 +150,6 @@ export default async function Home() {
                   <p className="d">{h.line}</p>
                   <ul className="rooms">{h.rooms.map(([a, b], k) => <li key={k}><span>{a}</span>{b}</li>)}<li className="tot"><span>Usable space</span>{h.usable}</li></ul>
                   <p className="where">{h.dock && <i aria-hidden="true" />}{h.where}</p>
-                  <a className="btn btn-line wa" href={wa(`Hi, please send me the details and plan of the ${h.name} (${h.size}) at Empire Gold.`)} target="_blank" rel="noopener">WhatsApp me this plan</a>
                 </div>
               </article>
             ))}
