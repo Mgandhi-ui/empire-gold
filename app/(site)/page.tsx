@@ -173,11 +173,22 @@ export default async function Home() {
           <div className="wrap">
             <div className="intro2">
               <h2>The view from Empire Gold</h2>
-              <p className="lead">Drone footage around the building, with Empire Gold marked: the harbour side, the green hill next door and the city side.</p>
+              <p className="lead">Three short drone clips, one for each side. Empire Gold is marked in every clip.</p>
             </div>
-            <div className="viewfilm">
-              <Film src="/img/drone-marked.mp4" poster="/img/drone-marked.jpg" label="Drone footage of the view around Empire Gold, Mazgaon" />
+            <div className="sides">
+              {[
+                ['harbour', 'Harbour side', 'The harbour and the cranes on the water'],
+                ['hill', 'Hill side', 'The green hill right next door'],
+                ['city', 'City side', 'Mazgaon and the towers beyond'],
+              ].map(([k, t, d]) => (
+                <div className="side" key={k}>
+                  <Film src={`/img/side-${k}.mp4`} poster={`/img/side-${k}.jpg`} label={`Drone footage: ${t.toLowerCase()} of Empire Gold`} />
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
+              ))}
             </div>
+            <p className="swipe">Swipe to see the hill side and the city side</p>
             <p className="note">Actual drone footage of the site. The blue sheeting on the roof marked Empire Gold is a temporary cover. The view from each flat depends on its floor and side.</p>
           </div>
         </section>

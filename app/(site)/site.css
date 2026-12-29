@@ -374,3 +374,14 @@ img{max-width:100%;display:block}
 .viewfilm{margin-top:clamp(28px,4vw,48px);background:#111}
 .viewfilm video{display:block;width:100%;aspect-ratio:816/464;object-fit:cover}
 @media(max-width:860px){.viewfilm{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}}
+/* drone clips, one per side */
+.sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,4vw,48px)}
+.side video{display:block;width:100%;aspect-ratio:816/464;object-fit:cover;background:#111}
+.side h3{margin-top:14px;font-size:22px}
+.side p{margin-top:4px;color:var(--muted);font-size:15px}
+@media(max-width:860px){
+  .sides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0 20px 8px;scrollbar-width:none}
+  .sides::-webkit-scrollbar{display:none}
+  .side{flex:0 0 86%;scroll-snap-align:center}
+}
+.swipe{display:none}@media(max-width:860px){.swipe{display:block;margin-top:10px;font-size:14px;font-weight:600;color:var(--ink)}}
