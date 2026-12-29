@@ -765,3 +765,6 @@ img{max-width:100%;display:block}
 .visit-tower img{display:block;width:100%;max-width:300px;height:auto}
 @media(min-width:861px){.contactlist{display:flex;flex-direction:column}.visit-tower{margin-top:auto;padding-top:28px}.visit-tower img{max-width:280px}}
 @media(max-width:860px){.visit-tower{margin:24px auto 4px;max-width:240px}}
+.visit-tower img{max-width:none!important;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+@media(min-width:861px){.visit-tower{padding-top:28px;margin-top:0}.visit-tower img{aspect-ratio:3/4;max-height:520px}}
+@media(max-width:860px){.visit-tower{max-width:none!important;margin:24px -20px 0}}

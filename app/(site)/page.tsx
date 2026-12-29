@@ -370,7 +370,7 @@ export default async function Home() {
                 WhatsApp us
               </a>
               <figure className="visit-tower">
-                <img src="/img/tower-cut.webp" alt="Empire Gold, the fifteen-storey building on Dockyard Road, Mazgaon" loading="lazy" decoding="async" />
+                <img src="/img/tower-1100.jpg" alt="Empire Gold, the fifteen-storey building on Dockyard Road, Mazgaon" loading="lazy" decoding="async" />
               </figure>
             </div>
             <EnquiryForm />
