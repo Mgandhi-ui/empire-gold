@@ -259,11 +259,11 @@ export default async function Home() {
         </section>
 
         {/* 7. Built with */}
-        <section className="band" id="built">
+        <section className="band ink bw-band" id="built">
           <div className="wrap">
             <div className="intro2">
-              <h2>What it is built with</h2>
-              <p className="lead">Every home is handed over fully done up. Bring your furniture and move in.</p>
+              <h2>Handed over fully done up</h2>
+              <p className="lead">Every flat comes finished, from the kitchen to the wiring. You only bring your furniture.</p>
             </div>
             <div className="bw">
               {BUILT.map(([icon, t, items]) => (
