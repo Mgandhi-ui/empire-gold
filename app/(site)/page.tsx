@@ -83,12 +83,44 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* 6. Floor by floor */}
+        <section className="band ink" id="floors">
+          <div className="wrap elev-wrap">
+            <div className="elev-intro">
+              <h2>Seven floors lived in. Seven more rising.</h2>
+              <p className="lead">Empire Gold is not a drawing. The first seven floors are finished and families already live in them. Your home is in the seven floors above the amenities floor.</p>
+              <a className="btn btn-gold" href="#homes">See the homes on floors 9 to 15</a>
+            </div>
+            <div className="elev" role="img" aria-label="Building elevation: floors 9 to 15 under construction with booking open, amenities floor, floors 1 to 7 built and lived in, ground floor lobby and parking">
+              <div className="ev-roof" style={{ gridRow: 1 }} />
+              {[15, 14, 13, 12, 11, 10, 9].map((f, i) => (
+                <a key={f} href="#homes" className="ev-fl new" style={{ gridRow: i + 2 }}>
+                  <b>{f}</b>
+                  <span className="ev-w">{['01', '02', '03', '04', '05'].map((n) => <i key={n}>{n}</i>)}</span>
+                </a>
+              ))}
+              <a href="#amenities" className="ev-fl am" style={{ gridRow: 9 }}><b>8</b><span className="ev-am">Gym, namaz hall, office, kids&apos; deck</span></a>
+              {[7, 6, 5, 4, 3, 2, 1].map((f, i) => (
+                <div key={f} className="ev-fl old" style={{ gridRow: i + 10 }}>
+                  <b>{f}</b>
+                  <span className="ev-w">{[1, 2, 3, 4, 5].map((n) => <i key={n} />)}</span>
+                </div>
+              ))}
+              <div className="ev-fl gf" style={{ gridRow: 17 }}><b>G</b><span className="ev-gate" /></div>
+              <div className="ev-br br-new" style={{ gridRow: '2 / 9' }}><strong>Floors 9 to 15</strong><span>Under construction. Booking open.</span></div>
+              <div className="ev-br br-am" style={{ gridRow: 9 }}><strong>Amenities floor</strong><span>For every resident</span></div>
+              <div className="ev-br br-old" style={{ gridRow: '10 / 17' }}><strong>Floors 1 to 7</strong><span>Built, sold and lived in</span></div>
+              <div className="ev-br br-gf" style={{ gridRow: 17 }}><strong>Ground</strong><span>Lobby and parking</span></div>
+            </div>
+          </div>
+        </section>
+
         {/* 2. Walk in */}
-        <section className="band stone" id="building">
+        <section className="band" id="building">
           <div className="wrap">
             <div className="intro2">
               <h2>Walk in before you decide</h2>
-              <p className="lead">Floors 1 to 7 are built, sold and lived in. You can stand in the lobby, take the lift and see how the building is kept, before you pay anything.</p>
+              <p className="lead">Come and stand in the lobby, take the lift and see how the building is kept, before you pay anything.</p>
             </div>
             <p className="claim"><strong>A private, gated compound.</strong> Your own drive, parking and greenery behind the gate, a quiet space set back from the street.</p>
             <div className="g3 g6">
@@ -105,10 +137,9 @@ export default async function Home() {
         <section className="floor8" id="amenities">
           <div className="wrap">
             <div className="f8head">
-              <div className="f8num" aria-hidden="true"><span className="n">8<sup>th</sup></span><span className="w">Floor</span></div>
               <div>
-                <h2>A whole floor that belongs to everyone</h2>
-                <p className="lead">The entire 8th floor is given to the residents of the building: a fitness centre, a namaz and learning centre, the society office and a covered refuge area.</p>
+                <h2>A whole amenities floor, for everyone</h2>
+                <p className="lead">Between the lived-in floors and the new homes, one full floor is given to the residents of the building: a fitness centre, a namaz and learning centre, the society office and a covered refuge area.</p>
                 <p className="f8rare">An entire floor of amenities is almost unheard of in a building this size in Mazgaon.</p>
               </div>
             </div>
@@ -196,7 +227,7 @@ export default async function Home() {
             <h2>What it is built with</h2>
             <div className="specs">{SPECS.map(([a, b]) => <div key={a}><h3>{a}</h3><p>{b}</p></div>)}</div>
             <p className="amen"><b>In the building:</b> {AMENITIES.join(', ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}.</p>
-            <p className="note">The 8th-floor amenities are common to all residents. Car parking is allotted separately.</p>
+            <p className="note">The amenities floor is common to all residents. Car parking is allotted separately.</p>
           </div>
         </section>
 
@@ -221,38 +252,6 @@ export default async function Home() {
               ))}
             </div>
             <p className="note">Actual drone footage of the site. The blue sheeting on the roof marked Empire Gold is a temporary cover. The view from each flat depends on its floor and side.</p>
-          </div>
-        </section>
-
-        {/* 6. Floor by floor */}
-        <section className="band ink" id="floors">
-          <div className="wrap elev-wrap">
-            <div className="elev-intro">
-              <h2>Seven floors lived in. Seven more rising.</h2>
-              <p className="lead">Empire Gold is not a drawing. The first seven floors are finished and families already live in them. Your home is in the seven floors above the amenities floor.</p>
-              <a className="btn btn-gold" href="#homes">See the homes on floors 9 to 15</a>
-            </div>
-            <div className="elev" role="img" aria-label="Building elevation: floors 9 to 15 under construction with booking open, amenities floor, floors 1 to 7 built and lived in, ground floor lobby and parking">
-              <div className="ev-roof" style={{ gridRow: 1 }} />
-              {[15, 14, 13, 12, 11, 10, 9].map((f, i) => (
-                <a key={f} href="#homes" className="ev-fl new" style={{ gridRow: i + 2 }}>
-                  <b>{f}</b>
-                  <span className="ev-w">{['01', '02', '03', '04', '05'].map((n) => <i key={n}>{n}</i>)}</span>
-                </a>
-              ))}
-              <a href="#amenities" className="ev-fl am" style={{ gridRow: 9 }}><b>8</b><span className="ev-am">Gym, namaz hall, office, kids&apos; deck</span></a>
-              {[7, 6, 5, 4, 3, 2, 1].map((f, i) => (
-                <div key={f} className="ev-fl old" style={{ gridRow: i + 10 }}>
-                  <b>{f}</b>
-                  <span className="ev-w">{[1, 2, 3, 4, 5].map((n) => <i key={n} />)}</span>
-                </div>
-              ))}
-              <div className="ev-fl gf" style={{ gridRow: 17 }}><b>G</b><span className="ev-gate" /></div>
-              <div className="ev-br br-new" style={{ gridRow: '2 / 9' }}><strong>Floors 9 to 15</strong><span>Under construction. Booking open.</span></div>
-              <div className="ev-br br-am" style={{ gridRow: 9 }}><strong>Amenities floor</strong><span>For every resident</span></div>
-              <div className="ev-br br-old" style={{ gridRow: '10 / 17' }}><strong>Floors 1 to 7</strong><span>Built, sold and lived in</span></div>
-              <div className="ev-br br-gf" style={{ gridRow: 17 }}><strong>Ground</strong><span>Lobby and parking</span></div>
-            </div>
           </div>
         </section>
 
