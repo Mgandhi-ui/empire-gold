@@ -153,7 +153,7 @@ export default async function Home() {
                 </div>
               </article>
             ))}
-            <p className="note">Room sizes and usable space are taken from the architect&apos;s drawings; usable space is the C.A. figure printed on each plan. RERA carpet area is as defined under MahaRERA and is the area stated in the agreement for sale.</p>
+            <p className="note">Usable space is derived from the BMC sanctioned plans.</p>
           </div>
         </section>
 
