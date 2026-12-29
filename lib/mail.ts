@@ -1,4 +1,4 @@
-// Email through Resend (RESEND_API_KEY, sender on empiregoldmazgaon.com verified in Resend).
+// Email through Resend (RESEND_API_KEY). The sender is on bombaysurgical.com, which is verified in the Resend account.
 // Without a key, mail is only printed to the server log (fine for a test copy, never for the live site).
 export async function sendMail(to: string | string[], subject: string, text: string): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
@@ -8,7 +8,7 @@ export async function sendMail(to: string | string[], subject: string, text: str
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST', signal: AbortSignal.timeout(10_000),
     headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: process.env.MAIL_FROM || 'Empire Gold <noreply@empiregoldmazgaon.com>', to: list, subject, text }),
+    body: JSON.stringify({ from: process.env.MAIL_FROM || 'Empire Gold <noreply@bombaysurgical.com>', to: list, subject, text }),
   }).catch(() => null);
   if (!r?.ok) console.error('Resend send failed', r?.status ?? 'no answer');
   return !!r?.ok;
