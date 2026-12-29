@@ -33,13 +33,16 @@ function Plaque({ side }: { side: 'l' | 'r' }) {
         </g>
       </svg>
       <div className="bd-words">
-        {side === 'r' ? (
-          <p className="bism-ar bd-bis" lang="ar" dir="rtl"><span>بِسْمِ ٱللَّهِ</span> <span>ٱلرَّحْمَـٰنِ</span> <span>ٱلرَّحِيمِ</span></p>
-        ) : (
-          <p className="bism-ar bd-ya" lang="ar" dir="rtl"><span>يَا</span> <span>اللَّهُ</span></p>
-        )}
+        <div className="bd-plaque">
+          {side === 'r' ? (
+            <p className="bism-ar bd-bis" lang="ar" dir="rtl"><span>بِسْمِ ٱللَّهِ</span> <span>ٱلرَّحْمَـٰنِ</span> <span>ٱلرَّحِيمِ</span></p>
+          ) : (
+            <p className="bism-ar bd-ya" lang="ar" dir="rtl"><span>يَا</span> <span>اللَّهُ</span></p>
+          )}
+          <i className="bd-div" aria-hidden="true" />
+          <p className="bd-en">{side === 'r' ? 'In the name of Allah, the Most Gracious, the Most Merciful' : 'O Allah'}</p>
+        </div>
       </div>
-      <p className="bd-en">{side === 'r' ? 'In the name of Allah, the Most Gracious, the Most Merciful' : 'O Allah'}</p>
       <i className="bd-ring" aria-hidden="true" />
       <i className="bd-shade" aria-hidden="true" />
     </div>
