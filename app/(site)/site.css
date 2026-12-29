@@ -357,3 +357,12 @@ img{max-width:100%;display:block}
 .home .plan .r3:checked~.vt .l3,.home .plan .r2:checked~.vt .l2{background:var(--ink);border-color:var(--ink);color:#fff}
 .home .plan .r3:focus-visible~.vt .l3,.home .plan .r2:focus-visible~.vt .l2{outline:2px solid var(--ochre);outline-offset:2px}
 @media(max-width:860px){.home .plan .views img{max-height:420px}}
+/* home card: stronger headline, size, description and flat tag */
+.home h3{font-size:clamp(32px,3vw,42px);line-height:1.05}
+.home .sz{display:inline-block;margin-top:14px;padding:8px 14px;background:var(--ink);color:#fff;font-size:clamp(16px,1.3vw,19px);font-weight:600;letter-spacing:.01em}
+.home p.d{margin-top:20px;max-width:40ch;padding-left:16px;border-left:4px solid var(--ochre);font-size:clamp(17px,1.35vw,19px);font-weight:500;color:var(--ink);line-height:1.5}
+.home .where{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 16px;background:#fff;border:1px solid var(--ochre);color:var(--ink);font-size:15px;font-weight:600}
+.home .where i{margin:0;width:10px;height:10px}
+.home .rooms li.tot{font-size:17px}
+@media(max-width:860px){.home .where{display:flex;font-size:15px}}
+.home p.d{max-width:420px}.home .where{max-width:420px}
