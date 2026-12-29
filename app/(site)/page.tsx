@@ -168,8 +168,18 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* 7. Built with */}
+        <section className="band" id="built">
+          <div className="wrap">
+            <h2>What it is built with</h2>
+            <div className="specs">{SPECS.map(([a, b]) => <div key={a}><h3>{a}</h3><p>{b}</p></div>)}</div>
+            <p className="amen"><b>In the building:</b> {AMENITIES.join(', ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}.</p>
+            <p className="note">The 8th-floor amenities are common to all residents. Car parking is allotted separately.</p>
+          </div>
+        </section>
+
         {/* 5. The view */}
-        <section className="band" id="view">
+        <section className="band stone" id="view">
           <div className="wrap">
             <div className="intro2">
               <h2>The view from Empire Gold</h2>
@@ -193,21 +203,11 @@ export default async function Home() {
         </section>
 
         {/* 6. Choose a floor */}
-        <section className="band stone" id="floors">
+        <section className="band" id="floors">
           <div className="wrap">
             <h2>Choose a floor</h2>
             <p className="lead">Open a floor to see its homes and the plan.</p>
             <Floors flats={flats} />
-          </div>
-        </section>
-
-        {/* 7. Built with */}
-        <section className="band" id="built">
-          <div className="wrap">
-            <h2>What it is built with</h2>
-            <div className="specs">{SPECS.map(([a, b]) => <div key={a}><h3>{a}</h3><p>{b}</p></div>)}</div>
-            <p className="amen"><b>In the building:</b> {AMENITIES.join(', ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}.</p>
-            <p className="note">The 8th-floor amenities are common to all residents. Car parking is allotted separately.</p>
           </div>
         </section>
 
