@@ -28,7 +28,7 @@ export const SPECS: [string, string][] = [
   ['Security', 'Manned security round the clock, with CCTV.'],
 ];
 
-export const AMENITIES = ['Grand lobby with designer entrance gate', 'Automated puzzle car parking', 'Visitor parking', 'Landscaped garden on natural ground',
+export const AMENITIES = ['Grand lobby with designer entrance gate', 'Automated puzzle car parking', 'Visitor parking', 'Plants and trees in the compound',
   'A full amenities floor: fitness centre, namaz and learning centre, society office'];
 
 export const HOMES = [

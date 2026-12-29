@@ -542,39 +542,25 @@ img{max-width:100%;display:block}
 /* Bismillah opening */
 @font-face{font-family:'Amiri Quran';src:url('/fonts/amiri-quran.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Amiri';src:url('/fonts/amiri-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
-.bism{position:relative;height:340svh;background:#0B1C24}
+.bism{position:relative;height:360svh;background:#081619}
 .bism-stage{position:sticky;top:0;height:100svh;overflow:hidden}
-.bism picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform-origin:50% 35%;will-change:transform}
-.bism-shade{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(11,28,36,.72),rgba(11,28,36,.86) 60%,rgba(11,28,36,.94));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-.bism-3d{position:absolute;inset:0;display:grid;place-items:center;perspective:1000px}
-.bism-arch{position:relative;width:min(84vw,520px);aspect-ratio:300/440;max-height:84%;opacity:0;transform-style:preserve-3d;will-change:transform,opacity;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
-.bism-arch>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.bism-words{position:absolute;inset:22% 8% 8%;display:grid;place-items:center;perspective:700px;transform-style:preserve-3d}
-.bism-w{grid-area:1/1;text-align:center;opacity:0;will-change:transform,opacity,filter}
-.bism-ar{margin:0;font-family:'Amiri Quran','Amiri',serif;font-weight:400;line-height:1.9;
-  background:linear-gradient(180deg,#FBEBB5 0%,#E7C36E 45%,#B98A35 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 1px 0 rgba(80,52,14,.9)) drop-shadow(0 6px 14px rgba(0,0,0,.45))}
-.bism-b .bism-ar{font-size:clamp(40px,12vw,72px);line-height:1.85}
-.bism-b .bism-ar span{display:block;white-space:nowrap}
-.bism-y .bism-ar{font-size:clamp(76px,24vw,150px);line-height:1.5}
-.bism-rule{position:relative;display:block;width:110px;height:1px;margin:10px auto 14px;background:linear-gradient(90deg,transparent,#D2A449 20%,#D2A449 80%,transparent)}
-.bism-rule::after{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;background:#E7C36E;transform:translate(-50%,-50%) rotate(45deg)}
-.bism-en{margin:0;color:rgba(246,233,200,.82);font-size:13px;letter-spacing:.02em;line-height:1.5;max-width:28ch;margin-inline:auto}
-.bism-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.bism-cue i{width:2px;height:34px;background:linear-gradient(#fff,transparent);animation:bcue 1.6s ease-in-out infinite}
-@keyframes bcue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+.bism picture img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.bism-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bm-line{fill:none;stroke:url(#bm-gold);vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
+.bism-w{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px 8px;text-align:center;opacity:0;will-change:transform,opacity}
+.bism-ar{margin:0;font-family:'Amiri Quran','Amiri',serif;font-weight:400;color:#E9C977;padding:.05em .25em .25em;text-shadow:0 1px 0 rgba(70,46,12,.8)}
+.bism-b .bism-ar{font-size:clamp(34px,10.4vw,58px);line-height:1.75;word-spacing:-.08em}
+.bism-b .bism-ar span{white-space:nowrap}
+.bism-y .bism-ar{font-size:clamp(64px,19vw,112px);line-height:1.35;word-spacing:-.12em}
+.bism-en{margin:2px 0 0;color:rgba(240,228,198,.72);font-size:12.5px;letter-spacing:.01em;line-height:1.5}
+.bism-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%)}
+.bism-cue i{display:block;width:1.5px;height:40px;background:linear-gradient(#fff,transparent);animation:bcue 1.8s ease-in-out infinite;box-shadow:0 0 6px rgba(0,0,0,.4)}
+@keyframes bcue{0%{transform:scaleY(.15);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.15);transform-origin:bottom}}
 .bism.still{height:auto}
 .bism.still .bism-stage{position:relative}
-.bism.still .bism-shade{opacity:1}
-.bism.still .bism-arch{opacity:1}
-.bism.still .bism-y{display:none}
-.bism.still .bism-b{opacity:1}
 .bism.still .bism-cue{display:none}
-@media(min-width:861px){.bism-en{font-size:15px}.bism-stage{top:72px;height:calc(100svh - 72px)}.bism-arch{max-height:88%}}
-@media(max-width:860px){
-  .bism-stage{height:calc(100svh - 64px);top:64px}
-  .bism-arch{width:86vw;max-height:78%}
-}
+@media(min-width:861px){.bism-stage{top:72px;height:calc(100svh - 72px)}.bism-en{font-size:14px}.bism-b .bism-ar span{display:inline}}
+@media(max-width:860px){.bism-stage{height:calc(100svh - 64px);top:64px}.bism-b .bism-ar span{display:block}.bism-b .bism-ar{line-height:1.6}}
 .hero2.after-intro{min-height:0;display:block;background:var(--paper);padding:56px 0 48px}
 .hero2.after-intro .h2copy{width:auto;max-width:720px}
 @media(min-width:861px){.hero2.after-intro{padding:96px 0 88px}.hero2.after-intro .h2wrap{display:block}}
@@ -595,18 +581,10 @@ img{max-width:100%;display:block}
 .faith-pts li:nth-child(4),.faith-pts li:nth-child(5){grid-column:span 1}
 @media(min-width:861px){.faith-pts{grid-template-columns:repeat(6,minmax(0,1fr))}.faith-pts li{grid-column:span 2}.faith-pts li:nth-child(n+4){grid-column:span 3}}
 @media(max-width:860px){.faith-ph{margin:22px -20px 0}.faith-ph figcaption{padding:0 20px}}
-.bism-glow{position:absolute;left:50%;top:52%;width:min(150vw,1100px);aspect-ratio:1;margin:calc(min(150vw,1100px)/-2) 0 0 calc(min(150vw,1100px)/-2);border-radius:50%;background:radial-gradient(circle,rgba(231,195,110,.30) 0%,rgba(231,195,110,.10) 32%,transparent 62%);opacity:0;pointer-events:none}
-.bism-dust{position:absolute;inset:0;opacity:0;pointer-events:none}
-.bism-dust i{position:absolute;border-radius:50%;background:#F2D68C;box-shadow:0 0 8px 2px rgba(242,214,140,.55)}
-.bism-arch{filter:drop-shadow(0 30px 60px rgba(0,0,0,.6)) drop-shadow(0 0 1px rgba(242,214,140,.5))}
-.bism-words{inset:24% 9% 9%}
 .faith-pts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 .faith-pts li{grid-column:auto!important;align-items:center;padding:14px 14px!important;gap:10px}
 .faith-pts li:last-child:nth-child(odd){grid-column:1/-1!important}
 .faith-pts b{margin:0;font-size:15px;line-height:1.35}
 .faith-pts svg{width:22px;height:22px;margin:0}
 @media(min-width:861px){.faith-pts{grid-template-columns:repeat(5,minmax(0,1fr))!important}.faith-pts li:last-child:nth-child(odd){grid-column:auto!important}.faith-pts li{flex-direction:column;align-items:flex-start}}
-.bism-ar{padding:.05em .25em .3em}
-.bism-y .bism-ar{word-spacing:-.12em}
-.bism-b .bism-ar{word-spacing:-.08em}
 .faith-ar{word-spacing:-.1em}
