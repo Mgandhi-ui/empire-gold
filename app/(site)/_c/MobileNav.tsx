@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 
 const LINKS: [string, string][] = [
-  ['/#building', 'The building'], ['/#amenities', 'Amenities floor'], ['/#homes', 'Homes'], ['/#floors', 'Floors'],
+  ['/#building', 'The building'], ['/#amenities', 'Amenities floor'], ['/#homes', 'Homes'],
   ['/#location', 'Location'], ['/#visit', 'Book a site visit'], ['/partners', 'Brokers'],
 ];
 

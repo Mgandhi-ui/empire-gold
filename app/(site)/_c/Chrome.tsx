@@ -19,7 +19,7 @@ export function Header() {
           <Link href="/#building">The building</Link>
           <Link href="/#amenities">Amenities floor</Link>
           <Link href="/#homes">Homes</Link>
-          <Link href="/#floors">Floors</Link>
+          
           <Link href="/#location">Location</Link>
           <Link href="/partners">Brokers</Link>
         </nav>

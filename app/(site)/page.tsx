@@ -5,7 +5,6 @@ import { P, DISTANCES, SPECS, AMENITIES, FLATS } from '@/lib/project';
 import { PHOTOS } from '@/lib/photos';
 import { Header, Footer } from './_c/Chrome';
 import Film from './_c/Film';
-import Floors from './_c/Floors';
 import Photo from './_c/Photo';
 import EnquiryForm from './_c/EnquiryForm';
 
@@ -48,7 +47,6 @@ const HOMES: Home[] = [
 
 export default async function Home() {
   const { flats, ups } = await load();
-  const left = flats.filter((f) => !f.booked).length;
   const heroPhoto = PHOTOS.front.file;
   return (
     <>
@@ -222,17 +220,8 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 6. Choose a floor */}
-        <section className="band" id="floors">
-          <div className="wrap">
-            <h2>Availability by floor</h2>
-            <p className="lead">Every floor from 9 to 15 has the same five flats. Open a floor to see which are available.</p>
-            <Floors flats={flats} />
-          </div>
-        </section>
-
         {/* 8. The neighbourhood */}
-        <section className="band stone" id="location">
+        <section className="band" id="location">
           <div className="wrap">
             <div className="intro2">
               <h2>Dockyard Road, Mazgaon</h2>
