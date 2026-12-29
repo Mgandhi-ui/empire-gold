@@ -87,14 +87,14 @@ export default async function Home() {
           <div className="wrap">
             <p className="faith-ar" lang="ar" dir="rtl">مَا شَاءَ اللَّهُ</p>
             <h2>A home built around your deen</h2>
-            <p className="lead">Empire Gold is built by a Muslim developer and lived in by Muslim families, with a place for namaz inside the building. A home where your day can run from Fajr to Isha without stepping out.</p>
+            <p className="lead">Built by a Muslim developer, lived in by Muslim families, with namaz inside the building.</p>
             <figure className="faith-ph"><Photo k="prayer" ratio="16/9" alt="The namaz and learning centre on the amenities floor" /><figcaption>The namaz and learning centre, amenities floor. Artistic impression.</figcaption></figure>
             <ul className="faith-pts">
-              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Five namaz, a lift ride away</b><span>A namaz and learning centre of about 600 sq.ft on the amenities floor. Pray in jamaat with your neighbours, and use the covered refuge area for bigger gatherings.</span></div></li>
-              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Quran and deeni learning at home</b><span>The learning centre gives children a place for Quran and deeni classes without leaving the building.</span></div></li>
-              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Ramadan and Eid together</b><span>Neighbours who fast, open their roza and celebrate Eid on the same days as you.</span></div></li>
-              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Neighbours who share your values</b><span>The families already living on floors 1 to 7 are from the community.</span></div></li>
-              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Built by a developer from the community</b><span>A family firm that understands how you want your home and your building to be.</span></div></li>
+              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Five namaz, a lift ride away</b></div></li>
+              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Quran and deeni learning at home</b></div></li>
+              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Ramadan and Eid together</b></div></li>
+              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Neighbours who share your values</b></div></li>
+              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Built by a developer from the community</b></div></li>
             </ul>
           </div>
         </section>
