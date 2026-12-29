@@ -760,16 +760,8 @@ img{max-width:100%;display:block}
   .bd-night img{object-fit:contain;object-position:50% 100%}
   .bd-night img.bd-back{display:block;object-fit:cover;filter:blur(28px) brightness(.55) saturate(1.2);transform:scale(1.15)}
 }
-/* hero with the building on white */
-.hero2.after-intro{background:#fff}
-.h2tower{margin:0}
-.h2tower img{display:block;width:100%;height:auto}
-@media(min-width:861px){
-  .hero2.after-intro .h2wrap{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
-  .h2copy{display:block!important}
-  .h2tower img{max-height:78vh;width:auto;margin:0 auto}
-}
-@media(max-width:860px){
-  .h2tower{margin:28px auto 0;max-width:340px}
-}
-.h2tower img{mix-blend-mode:multiply;filter:brightness(1.04) contrast(1.02)}
+/* the building on white, beside the visit form */
+.visit-tower{margin:28px 0 0}
+.visit-tower img{display:block;width:100%;max-width:300px;height:auto}
+@media(min-width:861px){.contactlist{display:flex;flex-direction:column}.visit-tower{margin-top:auto;padding-top:28px}.visit-tower img{max-width:280px}}
+@media(max-width:860px){.visit-tower{margin:24px auto 4px;max-width:240px}}
