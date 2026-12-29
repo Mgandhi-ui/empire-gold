@@ -572,8 +572,8 @@ img{max-width:100%;display:block}
 .bism.still{height:auto}
 .bism.still .bism-stage{position:relative}
 .bism.still .bism-cue{display:none}
-@media(min-width:861px){.bism-stage{top:72px;height:calc(100svh - 72px);height:calc(100dvh - 72px)}.bd-ring{width:28px;height:28px}}
-@media(max-width:860px){.bism-stage{height:calc(100svh - 64px);height:calc(100dvh - 64px);top:64px}}
+@media(min-width:861px){.bism-stage{top:72px;height:calc(100svh - 72px);height:calc(100lvh - 72px)}.bd-ring{width:28px;height:28px}}
+@media(max-width:860px){.bism-stage{height:calc(100svh - 64px);height:calc(100lvh - 64px);top:64px}}
 .hero2.after-intro{min-height:0;display:block;background:var(--paper);padding:56px 0 48px}
 .hero2.after-intro .h2copy{width:auto;max-width:720px}
 @media(min-width:861px){.hero2.after-intro{padding:96px 0 88px}.hero2.after-intro .h2wrap{display:block}}
