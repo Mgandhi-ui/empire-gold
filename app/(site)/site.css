@@ -607,3 +607,6 @@ img{max-width:100%;display:block}
 .faith-pts svg{width:22px;height:22px;margin:0}
 @media(min-width:861px){.faith-pts{grid-template-columns:repeat(5,minmax(0,1fr))!important}.faith-pts li:last-child:nth-child(odd){grid-column:auto!important}.faith-pts li{flex-direction:column;align-items:flex-start}}
 .bism-ar{padding:.05em .25em .3em}
+.bism-y .bism-ar{word-spacing:-.12em}
+.bism-b .bism-ar{word-spacing:-.08em}
+.faith-ar{word-spacing:-.1em}
