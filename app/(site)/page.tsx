@@ -85,7 +85,7 @@ export default async function Home() {
         {/* 1b. Faith */}
         <section className="band faith" id="faith">
           <div className="wrap">
-            <p className="faith-ar" lang="ar" dir="rtl">بَارَكَ ٱللَّٰهُ</p>
+            <p className="faith-ar" lang="ar" dir="rtl">مَا شَاءَ اللَّهُ</p>
             <h2>A home built around your deen</h2>
             <p className="lead">Empire Gold is built by a Muslim developer and lived in by Muslim families, with a place for namaz inside the building. A home where your day can run from Fajr to Isha without stepping out.</p>
             <figure className="faith-ph"><Photo k="prayer" ratio="16/9" alt="The namaz and learning centre on the amenities floor" /><figcaption>The namaz and learning centre, amenities floor. Artistic impression.</figcaption></figure>

@@ -65,8 +65,8 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
           </g>
         </svg>
         <div className="bism-3d">
-          <div className="bism-txt bism-b" ref={bis} lang="ar" dir="rtl"><span>بِسْمِ ٱللَّٰهِ</span> <span>ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span></div>
-          <div className="bism-txt bism-y" ref={ya} lang="ar" dir="rtl">يَا ٱللَّٰه</div>
+          <div className="bism-txt bism-b" ref={bis} lang="ar" dir="rtl"><span>بِسْمِ اللَّهِ</span> <span>الرَّحْمَٰنِ الرَّحِيمِ</span></div>
+          <div className="bism-txt bism-y" ref={ya} lang="ar" dir="rtl">يَا اللَّهُ</div>
         </div>
         <div className="bism-cue" ref={cue} aria-hidden="true"><span>Scroll</span><i /></div>
       </div>

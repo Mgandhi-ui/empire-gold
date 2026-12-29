@@ -587,3 +587,4 @@ img{max-width:100%;display:block}
 .faith-pts li:nth-child(4),.faith-pts li:nth-child(5){grid-column:span 1}
 @media(min-width:861px){.faith-pts{grid-template-columns:repeat(6,minmax(0,1fr))}.faith-pts li{grid-column:span 2}.faith-pts li:nth-child(n+4){grid-column:span 3}}
 @media(max-width:860px){.faith-ph{margin:22px -20px 0}.faith-ph figcaption{padding:0 20px}.bism-b{font-size:clamp(38px,11vw,64px)}}
+.bism-b span{white-space:nowrap}
