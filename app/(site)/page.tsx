@@ -332,10 +332,6 @@ export default async function Home() {
         </section>
       </main>
       <Footer />
-      <div className="mbar">
-        <a className="btn btn-gold" href={wa('Hi, I would like to know more about Empire Gold, Mazgaon.')} target="_blank" rel="noopener">WhatsApp us</a>
-        <a className="btn btn-line" href="#visit">Book a visit</a>
-      </div>
     </>
   );
 }

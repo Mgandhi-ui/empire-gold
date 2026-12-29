@@ -68,7 +68,6 @@ img{max-width:100%;display:block}
 @media(max-width:860px){
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.06)}
   .mbar .btn{min-height:48px;padding:0 10px}
-  body{padding-bottom:76px}
 }
 
 /* hero */
@@ -574,7 +573,6 @@ img{max-width:100%;display:block}
 @media(min-width:861px){.bism-en{font-size:15px}.bism-stage{top:72px;height:calc(100svh - 72px)}.bism-arch{max-height:88%}}
 @media(max-width:860px){
   .bism-stage{height:calc(100svh - 64px);top:64px}
-  .bism-cue{bottom:96px}
   .bism-arch{width:86vw;max-height:78%}
 }
 .hero2.after-intro{min-height:0;display:block;background:var(--paper);padding:56px 0 48px}
