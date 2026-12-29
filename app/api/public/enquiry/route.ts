@@ -23,7 +23,9 @@ export async function POST(req: Request) {
     const ref = clip(b.ref, 40).toLowerCase().replace(/[^a-z0-9_-]/g, '');
     const source = REF_SOURCE[ref] ?? 'website';
     const visit = clip(b.visit, 40);
-    const message = [visit && `Visit: ${visit}`, clip(b.message, 600)].filter(Boolean).join('\n') || null;
+    const role = String(b.role) === 'broker' ? 'broker' : 'buyer';
+    const firm = clip(b.firm, 100);
+    const message = [role === 'broker' && `Broker${firm ? `, ${firm}` : ''}`, visit && `Visit: ${visit}`, clip(b.message, 600)].filter(Boolean).join('\n') || null;
     const r = await addLead({ name, phone, email, source, sourceDetail: ref || null, interested, budget, message });
     const eventId = clip(b.eventId, 64) || `lead-${r.id}`;
     const cookie = req.headers.get('cookie') ?? '';

@@ -702,3 +702,13 @@ img{max-width:100%;display:block}
   .loc-near span:not(.bw-ic){font-size:13px;margin-top:0}
 }
 @media(max-width:860px){.loc-near li{align-content:start;align-items:start}}
+/* visit form */
+.role{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:4px}
+.role label{display:block;text-align:center;padding:12px 8px;font-weight:600;font-size:15px;cursor:pointer;color:#3A4651;background:#fff;margin:0}
+.role label+label{border-left:1px solid var(--line)}
+.role label.on{background:#1F2A35;color:#fff}
+.role input{position:absolute;opacity:0;pointer-events:none}
+.btn-wa{display:inline-flex;align-items:center;gap:10px;background:#1FA855;color:#fff;border:0;font-weight:700;padding:14px 22px}
+.btn-wa:hover{background:#1A9149}
+.btn-wa svg{width:22px;height:22px;fill:#fff}
+@media(max-width:860px){.btn-wa{width:100%;justify-content:center}}
