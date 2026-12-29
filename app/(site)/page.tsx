@@ -319,8 +319,8 @@ export default async function Home() {
         <section className="band" id="location">
           <div className="wrap">
             <div className="intro2">
-              <h2>Dockyard Road, Mazgaon</h2>
-              <p className="lead">On the Harbour line, with the station, schools and the garden all within a few minutes.</p>
+              <h2>Everything you need, minutes away</h2>
+              <p className="lead">Dockyard Road, Mazgaon, on the Harbour line. The station, schools and the garden are all a short walk from the gate.</p>
             </div>
             <div className="g3">
               <figure><Photo k="station" ratio="4/3" /><figcaption>Dockyard Road station</figcaption></figure>
