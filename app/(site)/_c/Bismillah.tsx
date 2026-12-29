@@ -71,18 +71,17 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
       const p = still ? 0 : clamp(-b.top / (b.height - window.innerHeight));
 
       const open = span(p, 0.12, 0.78);
-      const ang = 104 * open; // 0 = closed
+      const ang = 96 * open; // 0 = closed; the doors swing inward
       // each door carries its own perspective, so the 3D swing works the same in every browser
       const persp = Math.max(900, st.clientWidth * 1.6);
       const hide = ang >= 89.5 ? 'hidden' : 'visible';
-      if (dl.current) { dl.current.style.transform = `perspective(${persp}px) rotateY(${-ang}deg)`; dl.current.style.visibility = hide; }
-      if (dr.current) { dr.current.style.transform = `perspective(${persp}px) rotateY(${ang}deg)`; dr.current.style.visibility = hide; }
+      if (dl.current) { dl.current.style.transform = `perspective(${persp}px) rotateY(${ang}deg)`; dl.current.style.visibility = hide; }
+      if (dr.current) { dr.current.style.transform = `perspective(${persp}px) rotateY(${-ang}deg)`; dr.current.style.visibility = hide; }
       st.style.setProperty('--wall', String(0.92 * (1 - open)));
       st.style.setProperty('--dark', String(Math.sin((ang * Math.PI) / 180) * 0.7));
-      // stepping through: the doors come toward you as they open, light pours through the gap,
+      // the doors swing inward, away from you, like walking into a home; light pours through the gap,
       // and the building comes out of that light
       const gap = Math.sin(Math.min(1, open * 1.6) * Math.PI / 2);
-      if (doors.current) doors.current.style.transform = `scale(${1 + 0.22 * open * open})`;
       if (beam.current) { beam.current.style.opacity = String(Math.sin(open * Math.PI) * 1); beam.current.style.transform = `scaleX(${0.08 + 3.2 * gap})`; }
       if (glow.current) glow.current.style.opacity = String(Math.sin(open * Math.PI) * 0.9);
       if (img.current) {
