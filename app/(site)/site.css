@@ -486,3 +486,4 @@ img{max-width:100%;display:block}
   .specs>div p{margin-top:6px}
   #location img[src="/img/map-v2.jpg"]{display:block;width:100%;height:auto;border:1px solid var(--line);margin-top:20px}
 }
+.hc-rooms li small{font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}

@@ -24,7 +24,9 @@ async function load() {
 
 const wa = (text: string) => `https://wa.me/${P.whatsapp}?text=${encodeURIComponent(text)}`;
 
-// Room sizes are read off the architect's drawings, in metres.
+// Room sizes are read off the architect's drawings in metres and shown in feet and sq.ft.
+const ftin = (m: number) => { const t = Math.round(m * 39.3701); return `${Math.floor(t / 12)}'${t % 12}"`; };
+const roomFt = (v: string) => { const [a, b] = v.replace(' m', '').split(' × ').map(Number); return { dims: `${ftin(a)} × ${ftin(b)}`, area: `${Math.round(a * b * 10.7639)} sq.ft` }; };
 type Home = { key: string; name: string; size: string; usable: string; plan: string; alt: string; line: string; rooms: [string, string][]; where: string };
 const HOMES: Home[] = [
   { key: '1rk-01', name: '1 RK', size: '298 sq.ft RERA carpet', usable: '271 sq.ft', plan: '/img/plan2d-01-b.jpg', alt: 'Plan of flat 01, a 1 RK',
@@ -32,7 +34,7 @@ const HOMES: Home[] = [
     rooms: [['Room', '4.40 × 3.05 m'], ['Kitchen', '2.10 × 2.90 m'], ['Bath', '1.50 × 1.20 m'], ['WC', '0.90 × 1.20 m']],
     where: 'Flats 01 and 02 on floors 9 to 15.' },
   { key: '1bhk-large', name: '1 BHK large', size: '488 sq.ft RERA carpet', usable: '444 sq.ft', plan: '/img/plan2d-03-b.jpg', alt: 'Plan of flat 03, the larger 1 BHK',
-    line: 'The roomiest layout on the typical floors: a deep living room, a bedroom over four metres long and two toilets.',
+    line: 'The roomiest layout on the typical floors: a deep living room, a bedroom over 14 feet long and two toilets.',
     rooms: [['Living', '2.74 × 5.70 m'], ['Bedroom', '2.75 × 4.33 m'], ['Kitchen', '2.52 × 1.93 m'], ['Toilet', '2.68 × 1.22 m'], ['Toilet', '2.53 × 1.20 m']],
     where: 'Flat 03 on floors 9 to 15.' },
   { key: '1bhk', name: '1 BHK', size: '442 sq.ft RERA carpet', usable: '401 sq.ft', plan: '/img/plan2d-04-b.jpg', alt: 'Plan of flat 04, a 1 BHK',
@@ -180,7 +182,7 @@ export default async function Home() {
                     <div><dt>{h.usable}</dt><dd>Usable space</dd></div>
                   </dl>
                   <p className="hc-d">{h.line}</p>
-                  <ul className="hc-rooms">{h.rooms.map(([a, b], k) => <li key={k}><span>{a}</span>{b}</li>)}</ul>
+                  <ul className="hc-rooms">{h.rooms.map(([a, b], k) => { const r = roomFt(b); return <li key={k}><span>{a}</span>{r.dims}<small>{r.area}</small></li>; })}</ul>
                 </div>
               </article>
             ))}
