@@ -540,3 +540,50 @@ img{max-width:100%;display:block}
 @media(max-width:860px){.elev-intro h2{margin-bottom:-14px}}
 .floor8 .f8head{display:block}
 .floor8 .f8head h2{max-width:16ch}
+/* Bismillah opening */
+@font-face{font-family:'Amiri';src:url('/fonts/amiri-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+.bism{position:relative;height:330svh;background:#0E1620}
+.bism-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.bism picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform-origin:50% 40%;will-change:transform}
+.bism-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(14,22,32,.55),rgba(14,22,32,.95));opacity:0}
+.bism-star{position:absolute;left:50%;top:50%;width:min(130vw,900px);height:min(130vw,900px);margin:calc(min(130vw,900px)/-2) 0 0 calc(min(130vw,900px)/-2);opacity:0;pointer-events:none}
+.bism-3d{position:absolute;inset:0;display:grid;place-items:center;perspective:900px;perspective-origin:50% 50%;padding:0 16px}
+.bism-txt{grid-area:1/1;font-family:'Amiri',serif;font-weight:700;text-align:center;line-height:1.5;color:#EBCB7E;opacity:0;will-change:transform,opacity;transform-style:preserve-3d;
+  text-shadow:0 1px 0 #C9A158,0 2px 0 #B8893A,0 3px 0 #A77A2F,0 4px 0 #946A26,0 5px 0 #7F5A1F,0 6px 2px rgba(0,0,0,.35),0 14px 30px rgba(0,0,0,.55)}
+.bism-b{font-size:clamp(44px,6.4vw,104px)}
+.bism-y{font-size:clamp(96px,14vw,220px);line-height:1.3}
+.bism-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.bism-cue i{width:2px;height:34px;background:linear-gradient(#fff,transparent);animation:bcue 1.6s ease-in-out infinite}
+@keyframes bcue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+.bism.still{height:auto}
+.bism.still .bism-stage{position:relative}
+.bism.still .bism-shade{opacity:.7}
+.bism.still .bism-3d{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.bism.still .bism-txt{opacity:1;transform:none}
+.bism.still .bism-cue{display:none}
+@media(max-width:860px){
+  .bism-b span{display:block}
+  .bism-b{font-size:clamp(40px,12.5vw,72px);line-height:1.6}
+  .bism-y{font-size:30vw}
+  .bism-stage{height:calc(100svh - 64px);top:64px}
+}
+.hero2.after-intro{min-height:0;display:block;background:var(--paper);padding:56px 0 48px}
+.hero2.after-intro .h2copy{width:auto;max-width:720px}
+@media(min-width:861px){.hero2.after-intro{padding:96px 0 88px}.hero2.after-intro .h2wrap{display:block}}
+/* faith */
+.faith{background-color:#F3EEE3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23C4973A' stroke-opacity='.22' stroke-width='1'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Cpath d='M0 40h4M76 40h4M40 0v4M40 76v4'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px}
+.faith h2{max-width:14ch}
+.faith .lead{max-width:56ch}
+.faith-pts{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.faith-pts li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.88);border-top:3px solid #C4973A;padding:20px}
+.faith-pts svg{width:28px;height:28px;flex:none;fill:none;stroke:#B8893A;stroke-width:1.4;margin-top:2px}
+.faith-pts b{display:block;font-size:17px;margin-bottom:6px;color:var(--ink)}
+.faith-pts span{color:var(--muted);font-size:15px;line-height:1.5}
+@media(max-width:860px){.faith-pts{grid-template-columns:minmax(0,1fr);gap:12px}.faith-pts li{padding:16px}.bism-cue{bottom:96px}.bism-b{font-size:clamp(44px,14vw,76px)}}
+.faith-ar{font-family:'Amiri',serif;font-weight:700;font-size:34px;color:#B8893A;margin:0 0 4px;line-height:1.4}
+.faith-ph{margin:28px 0 0}
+.faith-ph img{display:block;width:100%}
+.faith-ph figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.faith-pts li:nth-child(4),.faith-pts li:nth-child(5){grid-column:span 1}
+@media(min-width:861px){.faith-pts{grid-template-columns:repeat(6,minmax(0,1fr))}.faith-pts li{grid-column:span 2}.faith-pts li:nth-child(n+4){grid-column:span 3}}
+@media(max-width:860px){.faith-ph{margin:22px -20px 0}.faith-ph figcaption{padding:0 20px}.bism-b{font-size:clamp(38px,11vw,64px)}}

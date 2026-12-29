@@ -5,6 +5,7 @@ import { P, DISTANCES, SPECS, AMENITIES, FLATS } from '@/lib/project';
 import { PHOTOS } from '@/lib/photos';
 import { Header, Footer } from './_c/Chrome';
 import Film from './_c/Film';
+import Bismillah from './_c/Bismillah';
 import Photo from './_c/Photo';
 import EnquiryForm from './_c/EnquiryForm';
 
@@ -54,13 +55,11 @@ export default async function Home() {
     <>
       <Header />
       <main>
+        {/* 0. Bismillah over the building */}
+        <Bismillah mobile="/img/tower-1100.jpg" desktop={heroPhoto ? `/img/photos/${heroPhoto}` : '/img/tower-2000.jpg'} />
+
         {/* 1. The building */}
-        <section className="hero2">
-          <picture>
-            <source media="(max-width: 860px)" srcSet="/img/tower-1100.jpg" />
-            <img src={heroPhoto ? `/img/photos/${heroPhoto}` : '/img/tower-2000.jpg'} alt="Empire Gold, a fifteen-storey tower on Dockyard Road, Mazgaon" fetchPriority="high" />
-          </picture>
-          <span className="h2note">{heroPhoto ? 'Empire Gold today.' : 'Artistic impression'}</span>
+        <section className="hero2 after-intro">
           <div className="wrap h2wrap">
             <div className="h2copy">
               <h1>Small housing, done right</h1>
@@ -80,6 +79,23 @@ export default async function Home() {
                 <span>MahaRERA <b>{P.rera}</b></span>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* 1b. Faith */}
+        <section className="band faith" id="faith">
+          <div className="wrap">
+            <p className="faith-ar" lang="ar" dir="rtl">بَارَكَ ٱللَّٰهُ</p>
+            <h2>A home built around your deen</h2>
+            <p className="lead">Empire Gold is built by a Muslim developer and lived in by Muslim families, with a place for namaz inside the building. A home where your day can run from Fajr to Isha without stepping out.</p>
+            <figure className="faith-ph"><Photo k="prayer" ratio="16/9" alt="The namaz and learning centre on the amenities floor" /><figcaption>The namaz and learning centre, amenities floor. Artistic impression.</figcaption></figure>
+            <ul className="faith-pts">
+              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Five namaz, a lift ride away</b><span>A namaz and learning centre of about 600 sq.ft on the amenities floor. Pray in jamaat with your neighbours, and use the covered refuge area for bigger gatherings.</span></div></li>
+              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Quran and deeni learning at home</b><span>The learning centre gives children a place for Quran and deeni classes without leaving the building.</span></div></li>
+              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Ramadan and Eid together</b><span>Neighbours who fast, open their roza and celebrate Eid on the same days as you.</span></div></li>
+              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Neighbours who share your values</b><span>The families already living on floors 1 to 7 are from the community.</span></div></li>
+              <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Built by a developer from the community</b><span>A family firm that understands how you want your home and your building to be.</span></div></li>
+            </ul>
           </div>
         </section>
 
@@ -139,7 +155,7 @@ export default async function Home() {
             <div className="f8head">
               <div>
                 <h2>A whole amenities floor, for everyone</h2>
-                <p className="lead">Between the lived-in floors and the new homes, one full floor is given to the residents of the building: a fitness centre, a namaz and learning centre, the society office and a covered refuge area.</p>
+                <p className="lead">Between the lived-in floors and the new homes, one full floor is given to the residents of the building: a namaz and learning centre, a fitness centre, the society office and a covered refuge area.</p>
                 <p className="f8rare">An entire floor of amenities is almost unheard of in a building this size in Mazgaon.</p>
               </div>
             </div>
@@ -150,8 +166,8 @@ export default async function Home() {
             </dl>
             <div className="f8tiles">
               {([
+                ['prayer', 'Namaz and learning centre', '600 sq.ft approx.', 'Pray together inside the building, and a quiet place for learning.'],
                 ['gym', 'Fitness centre', '500 sq.ft approx.', 'Cardio machines, weights and a multi-gym.'],
-                ['prayer', 'Namaz and learning centre', '600 sq.ft approx.', 'For namaz and learning.'],
                 ['office', 'Society office', '200+ sq.ft', 'For the committee and the running of the building.'],
                 ['refuge', 'Refuge area', '580+ sq.ft, covered', 'A fire-safety standard for every resident.'],
               ] as const).map(([k, t, a, d]) => (
