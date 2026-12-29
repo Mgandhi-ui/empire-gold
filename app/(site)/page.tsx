@@ -104,11 +104,11 @@ export default async function Home() {
                 <a className="btn btn-gold" href={wa('Hi, I would like to know more about Empire Gold, Mazgaon.')} target="_blank" rel="noopener">WhatsApp us</a>
                 <a className="btn btn-line" href="#visit">Book a site visit</a>
               </div>
-              <div className="h2facts">
-                <span><b>15-storey</b> building</span>
-                <span><b>Limited stock</b> on sale</span>
-                <span>MahaRERA <b>{P.rera}</b></span>
-              </div>
+              <dl className="h2facts h2facts-big">
+                <div><dt>15</dt><dd>storey building</dd></div>
+                <div><dt>Limited</dt><dd>stock on sale</dd></div>
+                <div className="hf-reg"><dt>{P.rera}</dt><dd>MahaRERA registration</dd></div>
+              </dl>
             </div>
           </div>
         </section>
