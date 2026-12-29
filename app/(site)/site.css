@@ -366,3 +366,8 @@ img{max-width:100%;display:block}
 .home .rooms li.tot{font-size:17px}
 @media(max-width:860px){.home .where{display:flex;font-size:15px}}
 .home p.d{max-width:420px}.home .where{max-width:420px}
+/* four photos: two by two */
+.g6{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.g6 figure,.g6 figure:first-child,.g6 figure:nth-child(n+4){grid-column:auto!important}
+@media(min-width:861px){.g6 .ph{aspect-ratio:4/3!important}}
+@media(max-width:860px){.g6 .ph,.g6 figure:first-child .ph{aspect-ratio:3/4!important}}

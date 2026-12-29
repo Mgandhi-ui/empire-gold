@@ -93,7 +93,6 @@ export default async function Home() {
             <div className="g3 g6">
               <figure><Photo k="drive" ratio="3/4" alt="The private paved compound inside the Empire Gold gate" /><figcaption>The private compound</figcaption></figure>
               <figure><Photo k="gate" ratio="3/4" alt="Palms and lawn inside the compound" /><figcaption>Parking and greenery, inside the gate</figcaption></figure>
-              <figure><Photo k="entrance" ratio="3/4" alt="Marble-clad entrance with glass door" /><figcaption>The entrance</figcaption></figure>
               <figure><Photo k="lobby2" ratio="3/4" alt="Seating in the lobby" /><figcaption>Lobby seating</figcaption></figure>
               <figure><Photo k="lift" ratio="3/4" alt="Lift lobby with two lifts" /><figcaption>The lift lobby</figcaption></figure>
             </div>
