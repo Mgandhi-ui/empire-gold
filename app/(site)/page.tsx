@@ -56,7 +56,7 @@ const BUILT: [string, string, string[]][] = [
   ['bath', 'Bathrooms', ['Branded sanitaryware', 'Door-height tiles', 'Separate dry and wet areas']],
   ['door', 'Doors and windows', ['Teak-framed doors', 'Aluminium sliding windows']],
   ['bolt', 'Electrical and plumbing', ['Concealed ISI wiring', 'Circuit protection', 'Concealed plumbing']],
-  ['shield', 'Security and parking', ['Manned round the clock', 'CCTV', 'Automated puzzle car parking', 'Visitor parking']],
+  ['shield', 'Security and parking', ['Manned round the clock', 'CCTV', 'Automated puzzle and/or stack car parking', 'Visitor parking']],
 ];
 const ICONS: Record<string, JSX.Element> = {
   kitchen: <><rect x="3" y="9" width="18" height="11" rx="1" /><path d="M3 13h18M8 6.5h8M10 4v2.5M14 4v2.5M7 16.5h2" /></>,
