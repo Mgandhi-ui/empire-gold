@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { q } from '@/lib/db';
 import { fmtDate } from '@/lib/core';
-import { P, DISTANCES, FLATS } from '@/lib/project';
+import { P, FLATS } from '@/lib/project';
 import { PHOTOS } from '@/lib/photos';
 import { Header, Footer } from './_c/Chrome';
 import Film from './_c/Film';
@@ -58,6 +58,15 @@ const BUILT: [string, string, string[]][] = [
   ['bolt', 'Electrical and plumbing', ['Concealed ISI wiring', 'Circuit protection', 'Concealed plumbing']],
   ['shield', 'Security and parking', ['Manned round the clock', 'CCTV', 'Automated puzzle and/or stack car parking', 'Visitor parking']],
 ];
+// "Dockyard Road, Mazgaon": what is around the building, with the time to each
+const NEAR: [string, string, string, string][] = [
+  ['train', 'Dockyard Road station', '2 min', 'walk'],
+  ['bus', 'Bus depot', '5 min', 'walk'],
+  ['pin', 'Maharana Pratap Chowk', '5 min', ''],
+  ['road', 'Eastern Freeway', '7 min', ''],
+  ['leaf', 'Joseph Baptista Garden', 'Next door', ''],
+  ['school', "St Mary's, St Peter's and Fazlani schools", 'Nearby', ''],
+];
 const ICONS: Record<string, JSX.Element> = {
   kitchen: <><rect x="3" y="9" width="18" height="11" rx="1" /><path d="M3 13h18M8 6.5h8M10 4v2.5M14 4v2.5M7 16.5h2" /></>,
   floor: <><rect x="3.5" y="3.5" width="17" height="17" /><path d="M12 3.5v17M3.5 12h17" /></>,
@@ -69,6 +78,11 @@ const ICONS: Record<string, JSX.Element> = {
   car: <><path d="M5 16V12l2-4.5h10L19 12v4M4 16h16v2.5H4z" /><circle cx="8" cy="16" r="1.4" /><circle cx="16" cy="16" r="1.4" /><path d="M4 21h16" /></>,
   park: <><rect x="4" y="3.5" width="16" height="17" rx="2" /><path d="M10 16.5V7.5h3a2.5 2.5 0 0 1 0 5h-3" /></>,
   leaf: <><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" /><path d="M5 19 13 11" /></>,
+  train: <><rect x="6" y="3" width="12" height="14" rx="3" /><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4" /><circle cx="9.5" cy="14" r=".8" /><circle cx="14.5" cy="14" r=".8" /></>,
+  bus: <><rect x="4.5" y="3.5" width="15" height="14" rx="2" /><path d="M4.5 10.5h15M7.5 20.5v-3M16.5 20.5v-3" /><circle cx="8" cy="14.5" r=".8" /><circle cx="16" cy="14.5" r=".8" /></>,
+  pin: <><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></>,
+  road: <path d="M8 21 10.5 3M16 21 13.5 3M12 7v2M12 12v2M12 17v2" />,
+  school: <><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5z" /><path d="M7 11.5V16c3 2 7 2 10 0v-4.5M21 9.5V15" /></>,
   star: <path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.4 7.5 16.8l.9-5L4.8 8.3l5-.7L12 3z" />,
 };
 
@@ -313,13 +327,19 @@ export default async function Home() {
               <figure><Photo k="street" ratio="4/3" /><figcaption>Outside the gate</figcaption></figure>
               <figure><Photo k="garden" ratio="4/3" /><figcaption>Joseph Baptista Garden</figcaption></figure>
             </div>
-            <div className="loc" style={{ marginTop: 56 }}>
-              <div>
-                <ul className="dist" style={{ marginTop: 0 }}>{DISTANCES.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul>
-                <a className="btn btn-line" href={P.mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a>
-              </div>
-              <a href={P.mapsUrl} target="_blank" rel="noopener" aria-label="Open Empire Gold in Google Maps"><img src="/img/map-v2.jpg" alt="Map showing Empire Gold near Dockyard Road station and Joseph Baptista Garden" loading="lazy" /></a>
-            </div>
+            <a className="loc-map" href={P.mapsUrl} target="_blank" rel="noopener" aria-label="Open Empire Gold in Google Maps">
+              <img src="/img/map-v2.jpg" alt="Map showing Empire Gold near Dockyard Road station and Joseph Baptista Garden" loading="lazy" />
+              <span className="loc-pin">Open in Google Maps</span>
+            </a>
+            <ul className="loc-near">
+              {NEAR.map(([icon, place, big, small]) => (
+                <li key={place}>
+                  <span className="bw-ic" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[icon]}</svg></span>
+                  <b>{big}{small && <small> {small}</small>}</b>
+                  <span>{place}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
