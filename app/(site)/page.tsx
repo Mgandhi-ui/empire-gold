@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { q } from '@/lib/db';
 import { fmtDate } from '@/lib/core';
 import { P, FLATS } from '@/lib/project';
@@ -375,12 +374,6 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="band" style={{ paddingBlock: 64 }}>
-          <div className="wrap pband">
-            <h2>Brokers: register your clients with us</h2>
-            <a className="btn btn-line" href="#visit">Use the form above</a>
-          </div>
-        </section>
       </main>
       <Footer />
     </>
