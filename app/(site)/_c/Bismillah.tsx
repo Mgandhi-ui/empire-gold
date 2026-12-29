@@ -1,7 +1,6 @@
 'use client';
-// Opening scroll, told as a doorway:
-// the building fills the screen → two carved doors swing shut over it → Bismillah is lit in gold across them,
-// then Ya Allah → the doors swing open into warm light and the building is there again → the page continues.
+// Opening: the page starts behind two closed doors, Bismillah on one and Ya Allah on the other.
+// Scrolling swings them open onto the building, and the page continues.
 import { useEffect, useRef } from 'react';
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -34,10 +33,11 @@ function Plaque({ side }: { side: 'l' | 'r' }) {
         </g>
       </svg>
       <div className="bd-words">
-        <div className="bd-w bd-b">
-          <p className="bism-ar" lang="ar" dir="rtl"><span>بِسْمِ ٱللَّهِ</span> <span>ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</span></p>
-        </div>
-        <div className="bd-w bd-y"><p className="bism-ar" lang="ar" dir="rtl">يَا اللَّهُ</p></div>
+        {side === 'r' ? (
+          <p className="bism-ar bd-bis" lang="ar" dir="rtl"><span>بِسْمِ ٱللَّهِ</span> <span>ٱلرَّحْمَـٰنِ</span> <span>ٱلرَّحِيمِ</span></p>
+        ) : (
+          <p className="bism-ar bd-ya" lang="ar" dir="rtl"><span>يَا</span> <span>اللَّهُ</span></p>
+        )}
       </div>
       <i className="bd-ring" aria-hidden="true" />
       <i className="bd-shade" aria-hidden="true" />
@@ -52,7 +52,6 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
   const dl = useRef<HTMLDivElement>(null);
   const dr = useRef<HTMLDivElement>(null);
   const glow = useRef<HTMLDivElement>(null);
-  const cap = useRef<HTMLDivElement>(null);
   const cue = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -63,30 +62,19 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
       raf = 0;
       const st = stage.current!;
       const b = root.current!.getBoundingClientRect();
-      const p = still ? 0.38 : clamp(-b.top / (b.height - window.innerHeight));
+      const p = still ? 0 : clamp(-b.top / (b.height - window.innerHeight));
 
-      const shut = span(p, 0.02, 0.26), open = span(p, 0.66, 0.9);
-      const ang = 104 * (1 - shut) + 104 * open; // 0 = closed
+      const open = span(p, 0.12, 0.78);
+      const ang = 104 * open; // 0 = closed
       // each door carries its own perspective, so the 3D swing works the same in every browser
       const persp = Math.max(900, st.clientWidth * 1.6);
       const hide = ang >= 89.5 ? 'hidden' : 'visible';
       if (dl.current) { dl.current.style.transform = `perspective(${persp}px) rotateY(${-ang}deg)`; dl.current.style.visibility = hide; }
       if (dr.current) { dr.current.style.transform = `perspective(${persp}px) rotateY(${ang}deg)`; dr.current.style.visibility = hide; }
-      st.style.setProperty('--wall', String(0.92 * shut * (1 - open)));
+      st.style.setProperty('--wall', String(0.92 * (1 - open)));
       st.style.setProperty('--dark', String(Math.sin((ang * Math.PI) / 180) * 0.7));
-
-      const bIn = span(p, 0.26, 0.36), bOut = span(p, 0.46, 0.52);
-      const yIn = span(p, 0.52, 0.6), yOut = span(p, 0.68, 0.74);
-      st.style.setProperty('--b', String(bIn * (1 - bOut)));
-      st.style.setProperty('--y', String(yIn * (1 - yOut)));
-      st.style.setProperty('--bz', `${0.94 + 0.06 * bIn}`);
-      st.style.setProperty('--yz', `${0.9 + 0.1 * yIn}`);
-      if (cap.current) {
-        cap.current.querySelector<HTMLElement>('.cap-b')!.style.opacity = String(bIn * (1 - bOut));
-        cap.current.querySelector<HTMLElement>('.cap-y')!.style.opacity = String(yIn * (1 - yOut));
-      }
       if (glow.current) glow.current.style.opacity = String(Math.sin(open * Math.PI) * 0.9);
-      if (img.current) img.current.style.transform = `scale(${1 + 0.08 * shut * (1 - open)})`;
+      if (img.current) img.current.style.transform = `scale(${1.1 - 0.1 * open})`;
       if (cue.current) cue.current.style.opacity = String(1 - clamp(p / 0.03));
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(run); };
@@ -108,10 +96,6 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
         <div className="bd-doors">
           <div className="bd-door bd-l" ref={dl}><Plaque side="l" /></div>
           <div className="bd-door bd-r" ref={dr}><Plaque side="r" /></div>
-        </div>
-        <div className="bd-cap" ref={cap} aria-hidden="true">
-          <p className="cap-b">In the name of Allah, the Most Gracious, the Most Merciful</p>
-          <p className="cap-y">Ya Allah</p>
         </div>
         <div className="bism-cue" ref={cue} aria-hidden="true"><i /></div>
       </div>
