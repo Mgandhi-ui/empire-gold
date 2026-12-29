@@ -439,3 +439,4 @@ img{max-width:100%;display:block}
   .home.hcard .info{padding:24px 20px 28px}
   .home.hcard .plan .views img{max-height:380px}
 }
+@media(max-width:860px){.flatkey .fk:nth-child(5){grid-column:auto}.flatkey .fk:nth-child(3){grid-column:1/-1}}
