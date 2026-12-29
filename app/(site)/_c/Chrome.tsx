@@ -39,7 +39,7 @@ export function Footer() {
       <div className="wrap">
         <div className="r">MahaRERA Registration No. {P.rera} · {P.reraSite}</div>
         <p>Promoter: {P.developer.replace(/\.$/, '')}. This website is for information only and is not an offer, an invitation to offer or a contract. Areas marked RERA carpet are carpet areas as defined under MahaRERA; usable space is derived from the BMC sanctioned plans. Images and layouts are artistic impressions and photographs are retouched; furniture, appliances and décor are not included. The amenities floor is common to all residents and not part of any flat. Specifications and availability may change; the registered agreement for sale prevails.</p>
-        <p><a href="https://back.empiregoldmazgaon.com/login">Partner and buyer login</a> &nbsp; <Link href="/privacy">Privacy</Link></p>
+        <p><Link href="/privacy">Privacy</Link></p>
       </div>
     </footer>
   );
