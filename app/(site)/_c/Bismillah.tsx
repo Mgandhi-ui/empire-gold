@@ -49,6 +49,8 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
+  const dl = useRef<HTMLDivElement>(null);
+  const dr = useRef<HTMLDivElement>(null);
   const glow = useRef<HTMLDivElement>(null);
   const cap = useRef<HTMLDivElement>(null);
   const cue = useRef<HTMLDivElement>(null);
@@ -65,7 +67,11 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
 
       const shut = span(p, 0.02, 0.26), open = span(p, 0.66, 0.9);
       const ang = 104 * (1 - shut) + 104 * open; // 0 = closed
-      st.style.setProperty('--ang', `${ang}deg`);
+      // each door carries its own perspective, so the 3D swing works the same in every browser
+      const persp = Math.max(900, st.clientWidth * 1.6);
+      const hide = ang >= 89.5 ? 'hidden' : 'visible';
+      if (dl.current) { dl.current.style.transform = `perspective(${persp}px) rotateY(${-ang}deg)`; dl.current.style.visibility = hide; }
+      if (dr.current) { dr.current.style.transform = `perspective(${persp}px) rotateY(${ang}deg)`; dr.current.style.visibility = hide; }
       st.style.setProperty('--wall', String(0.92 * shut * (1 - open)));
       st.style.setProperty('--dark', String(Math.sin((ang * Math.PI) / 180) * 0.7));
 
@@ -100,8 +106,8 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
         </picture>
         <div className="bd-glow" ref={glow} aria-hidden="true" />
         <div className="bd-doors">
-          <div className="bd-door bd-l"><Plaque side="l" /></div>
-          <div className="bd-door bd-r"><Plaque side="r" /></div>
+          <div className="bd-door bd-l" ref={dl}><Plaque side="l" /></div>
+          <div className="bd-door bd-r" ref={dr}><Plaque side="r" /></div>
         </div>
         <div className="bd-cap" ref={cap} aria-hidden="true">
           <p className="cap-b">In the name of Allah, the Most Gracious, the Most Merciful</p>

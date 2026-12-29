@@ -543,13 +543,13 @@ img{max-width:100%;display:block}
 @font-face{font-family:'Amiri Quran';src:url('/fonts/amiri-quran.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Amiri';src:url('/fonts/amiri-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
 .bism{position:relative;height:380svh;background:#0A1A1C}
-.bism-stage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1400px;perspective-origin:50% 50%;--ang:104deg;--dark:.7;--b:0;--y:0}
+.bism-stage{position:sticky;top:0;height:100svh;overflow:hidden;--dark:.7;--b:0;--y:0}
 .bism picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform-origin:50% 40%;will-change:transform}
 .bd-glow{position:absolute;inset:-10%;background:radial-gradient(ellipse 38% 55% at 50% 50%,rgba(255,226,150,.95),rgba(240,196,98,.45) 40%,transparent 72%);opacity:0;pointer-events:none;mix-blend-mode:screen}
-.bd-doors{position:absolute;inset:0;transform-style:preserve-3d}
-.bd-door{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
-.bd-l{left:0;transform-origin:0 50%;transform:rotateY(calc(var(--ang) * -1))}
-.bd-r{right:0;transform-origin:100% 50%;transform:rotateY(var(--ang))}
+.bd-doors{position:absolute;inset:0}
+.bd-door{position:absolute;top:0;bottom:0;width:50%;will-change:transform;visibility:hidden}
+.bd-l{left:0;transform-origin:0 50%}
+.bd-r{right:0;transform-origin:100% 50%}
 .bd-face{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#14393A,#0D2829 55%,#0A2021);box-shadow:inset 0 0 0 1px rgba(201,162,78,.35)}
 .bd-face-l{box-shadow:inset -10px 0 18px -8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(201,162,78,.35)}
 .bd-face-r{box-shadow:inset 10px 0 18px -8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(201,162,78,.35)}
@@ -618,6 +618,6 @@ img{max-width:100%;display:block}
 .fk-lay::after{content:' ›'}
 @media(max-width:860px){.fk-no{font-size:34px!important}.fk-type{font-size:15px!important}.fk-sz{font-size:12.5px!important}}
 @media(min-width:861px){
-  .bd-doors{left:50%;right:auto;width:min(100%,68svh);transform:translateX(-50%);box-shadow:0 0 0 100vmax rgba(10,26,28,var(--wall,0))}
+  .bd-doors{left:calc(50% - min(50%,34svh));right:auto;width:min(100%,68svh);box-shadow:0 0 0 100vmax rgba(10,26,28,var(--wall,0))}
   .bd-cap{bottom:6%}
 }
