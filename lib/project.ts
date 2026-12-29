@@ -7,7 +7,7 @@ export const P = {
   phones: ['+91 99301 12352', '+91 98604 07886'],
   whatsapp: '919930112352',
   developer: 'Jakubbhai Lalji Dal Mills Pvt. Ltd.',
-  mapsUrl: 'https://maps.google.com/?q=51C+Dockyard+Road+Mazgaon+Mumbai+400010',
+  mapsUrl: 'https://maps.app.goo.gl/EesawYXByJvNZ5Rk7',
 };
 
 export const DISTANCES: [string, string][] = [
