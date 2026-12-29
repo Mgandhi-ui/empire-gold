@@ -5,11 +5,23 @@ import { P } from '@/lib/project';
 import Track from './_c/Track';
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://empiregoldmazgaon.com';
+const TITLE = '1 RK and 1 BHK Flats in Mazgaon, Mumbai | Empire Gold';
+const DESC = 'Empire Gold, Dockyard Road, Mazgaon: 1 RK and 1 BHK flats handed over fully done up, with a full amenities floor and a namaz centre. Booking open on floors 9 to 15. MahaRERA P51900008690.';
+const LIVE = process.env.VERCEL_ENV === 'production';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: 'Empire Gold, Mazgaon — 1 RK and 1 BHK homes on Dockyard Road', template: '%s · Empire Gold, Mazgaon' },
-  description: 'Empire Gold, Mazgaon: budget-friendly 1 RK and 1 BHK homes, handed over fully done up. Booking open from the 9th floor. Limited flats, 2 minutes from Dockyard Road station. MahaRERA P51900008690.',
-  openGraph: { type: 'website', siteName: 'Empire Gold', images: ['/og.jpg'], locale: 'en_IN' },
+  title: { default: TITLE, template: '%s | Empire Gold, Mazgaon' },
+  description: DESC,
+  keywords: ['flats in Mazgaon', '1 RK in Mazgaon', '1 BHK in Mazgaon', 'Dockyard Road flats', 'new flats South Mumbai', 'Empire Gold Mazgaon', 'flats near Dockyard Road station', 'Muslim housing Mazgaon', 'MahaRERA P51900008690'],
+  alternates: { canonical: '/' },
+  applicationName: 'Empire Gold',
+  category: 'real estate',
+  // staging must never be indexed; only the live site is
+  robots: LIVE ? { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } } : { index: false, follow: false },
+  openGraph: { type: 'website', url: '/', siteName: 'Empire Gold, Mazgaon', title: TITLE, description: DESC, locale: 'en_IN',
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Empire Gold, a fifteen-storey building on Dockyard Road, Mazgaon' }] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/og.jpg'] },
+  formatDetection: { telephone: false },
 };
 export const viewport: Viewport = { themeColor: '#FFFFFF', width: 'device-width', initialScale: 1 };
 
@@ -17,9 +29,24 @@ const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const GA = process.env.NEXT_PUBLIC_GA_ID;
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  const ld = { '@context': 'https://schema.org', '@type': 'ApartmentComplex', name: 'Empire Gold', url: SITE,
-    address: { '@type': 'PostalAddress', streetAddress: '51C, Dockyard Road, Mazgaon', addressLocality: 'Mumbai', postalCode: '400010', addressRegion: 'Maharashtra', addressCountry: 'IN' },
-    numberOfAccommodationUnits: 35, telephone: P.phones[0] };
+  const org = { '@type': 'Organization', '@id': `${SITE}/#developer`, name: P.developer.replace(/\.$/, ''), url: SITE };
+  const place = { '@type': 'PostalAddress', streetAddress: '51C, Dockyard Road, Mazgaon', addressLocality: 'Mumbai', postalCode: '400010', addressRegion: 'Maharashtra', addressCountry: 'IN' };
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebSite', '@id': `${SITE}/#website`, url: SITE, name: 'Empire Gold, Mazgaon', inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#developer` } },
+    org,
+    { '@type': 'ApartmentComplex', '@id': `${SITE}/#building`, name: 'Empire Gold', url: SITE, image: `${SITE}/og.jpg`,
+      description: '15-storey residential building on Dockyard Road, Mazgaon, Mumbai. 1 RK and 1 BHK flats handed over fully done up, a full amenities floor and a namaz centre. MahaRERA P51900008690.',
+      address: place, hasMap: P.mapsUrl, telephone: P.phones[0], numberOfAccommodationUnits: 35,
+      containsPlace: [
+        { '@type': 'Apartment', name: '1 RK, flats 01 and 02', numberOfRooms: 1, floorSize: { '@type': 'QuantitativeValue', value: 298, unitCode: 'FTK' } },
+        { '@type': 'Apartment', name: '1 BHK large, flat 03', numberOfRooms: 2, floorSize: { '@type': 'QuantitativeValue', value: 488, unitCode: 'FTK' } },
+        { '@type': 'Apartment', name: '1 BHK, flat 04', numberOfRooms: 2, floorSize: { '@type': 'QuantitativeValue', value: 442, unitCode: 'FTK' } },
+        { '@type': 'Apartment', name: '1 RK, flat 05', numberOfRooms: 1, floorSize: { '@type': 'QuantitativeValue', value: 296, unitCode: 'FTK' } },
+      ],
+      amenityFeature: ['Namaz and learning centre', 'Fitness centre', 'Society office', 'Covered refuge area', 'Automated puzzle and/or stack car parking', 'Visitor parking', 'Manned security and CCTV', 'Gated private compound']
+        .map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+      containedInPlace: { '@type': 'Place', name: 'Mazgaon, Mumbai' }, developer: { '@id': `${SITE}/#developer` } },
+  ] };
   return (
     <html lang="en-IN">
       <head>

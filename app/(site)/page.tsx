@@ -99,12 +99,12 @@ export default async function Home() {
         <section className="hero2 after-intro">
           <div className="wrap h2wrap">
             <div className="h2copy">
-              <h1>Small housing, done right</h1>
+              <h1><span className="h1-kick">Empire Gold, Mazgaon</span>Small housing, done right</h1>
               <ul className="h2marks">
                 <li>Budget-friendly homes in Mazgaon</li>
                 <li>Handed over fully done up, ready to move in</li>
               </ul>
-              <p className="h2types">1 RK and 1 BHK homes</p>
+              <p className="h2types">1 RK and 1 BHK flats on Dockyard Road</p>
               <p className="h2book">Booking now open from the 9th floor up. Limited flats.</p>
               <div className="acts">
                 <a className="btn btn-gold" href={wa('Hi, I would like to know more about Empire Gold, Mazgaon.')} target="_blank" rel="noopener">WhatsApp us</a>

@@ -1,38 +1,45 @@
 'use client';
-// A muted, looping clip that plays when on screen.
-// iPhones can refuse to start a video on their own (Low Power Mode, data saver), so if playing is blocked
-// the clip shows a play button and the person starts it with a tap.
+// A silent looping drone clip that plays on its own, every time:
+// 1. the video tag is written into the page with muted, autoplay and playsinline already set, which is what
+//    phones check before they allow a video to start without a tap;
+// 2. it is started again whenever it scrolls into view, the tab comes back, or the visitor touches the page;
+// 3. if the phone still refuses (iPhone Low Power Mode, data saver), the clip is swapped for an animated image
+//    of the same footage, which phones always play.
 import { useEffect, useRef, useState } from 'react';
 
 export default function Film({ src, poster, label, caption }: { src: string; poster: string; label: string; caption?: string }) {
-  const v = useRef<HTMLVideoElement>(null);
-  const [blocked, setBlocked] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const [still, setStill] = useState(false);
+  const fallback = src.replace(/\.mp4$/, '.webp');
 
   useEffect(() => {
-    const el = v.current; if (!el) return;
-    // React does not write the muted attribute into the page, and Safari checks the attribute before it allows autoplay
-    el.muted = true; el.defaultMuted = true; el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', '');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setBlocked(true); return; }
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) el.play().then(() => setBlocked(false)).catch(() => setBlocked(true));
-      else el.pause();
-    }, { threshold: 0.25 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    const v = box.current?.querySelector('video');
+    if (!v) return;
+    let seen = false;
+    let failures = 0;
+    const tryPlay = () => {
+      if (!seen || still) return;
+      v.muted = true;
+      const p = v.play();
+      if (p) p.then(() => { failures = 0; }).catch(() => { failures += 1; if (failures >= 2) setStill(true); });
+    };
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) tryPlay(); else v.pause(); }, { threshold: 0.2 });
+    io.observe(v);
+    const wake = () => tryPlay();
+    document.addEventListener('visibilitychange', wake);
+    document.addEventListener('touchend', wake, { passive: true });
+    document.addEventListener('click', wake);
+    // a clip that has not started a few seconds after it came into view is treated as blocked
+    const check = window.setInterval(() => { if (seen && v.paused && !still) { failures += 1; tryPlay(); if (failures >= 3) setStill(true); } }, 2500);
+    return () => { io.disconnect(); document.removeEventListener('visibilitychange', wake); document.removeEventListener('touchend', wake); document.removeEventListener('click', wake); window.clearInterval(check); };
+  }, [still]);
 
-  const start = () => { const el = v.current; if (el) el.play().then(() => setBlocked(false)).catch(() => {}); };
-
+  const html = `<video src="${src}" poster="${poster}" muted autoplay loop playsinline webkit-playsinline preload="auto" disableremoteplayback aria-label="${label.replace(/"/g, '&quot;')}"></video>`;
   return (
     <figure className="film" style={{ margin: 0 }}>
-      <div className="film-box">
-        <video ref={v} src={src} poster={poster} muted loop playsInline autoPlay preload="auto" aria-label={label} onClick={blocked ? start : undefined} />
-        {blocked && (
-          <button type="button" className="film-play" onClick={start} aria-label={`Play: ${label}`}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
-          </button>
-        )}
-      </div>
+      {still
+        ? <div className="film-box"><img src={fallback} alt={label} loading="lazy" decoding="async" /></div>
+        : <div className="film-box" ref={box} dangerouslySetInnerHTML={{ __html: html }} />}
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
