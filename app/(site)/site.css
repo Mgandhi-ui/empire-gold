@@ -385,3 +385,8 @@ img{max-width:100%;display:block}
   .side{flex:0 0 86%;scroll-snap-align:center}
 }
 .swipe{display:none}@media(max-width:860px){.swipe{display:block;margin-top:10px;font-size:14px;font-weight:600;color:var(--ink)}}
+@media(max-width:860px){
+  .sides{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible;gap:28px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0}
+  .side{flex:none}
+  .side h3,.side p{padding:0 20px}
+}

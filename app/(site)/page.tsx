@@ -188,7 +188,6 @@ export default async function Home() {
                 </div>
               ))}
             </div>
-            <p className="swipe">Swipe to see the hill side and the city side</p>
             <p className="note">Actual drone footage of the site. The blue sheeting on the roof marked Empire Gold is a temporary cover. The view from each flat depends on its floor and side.</p>
           </div>
         </section>
