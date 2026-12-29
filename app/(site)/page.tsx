@@ -224,6 +224,33 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* 6. Floor by floor */}
+        <section className="band" id="floors">
+          <div className="wrap stack-wrap">
+            <div className="stack-intro">
+              <h2>Choose your floor</h2>
+              <p className="lead">Fifteen storeys. Floors 1 to 7 are built and lived in. Above them is the amenities floor, and above that, floors 9 to 15, where your home will be.</p>
+              <ul className="stack-key">
+                <li><i className="k-new" />Floors 9 to 15: under construction, booking open</li>
+                <li><i className="k-am" />Amenities floor: for all residents</li>
+                <li><i className="k-old" />Floors 1 to 7: built and occupied</li>
+              </ul>
+              <a className="btn btn-gold" href="#homes">See the homes on floors 9 to 15</a>
+            </div>
+            <div className="stack" role="img" aria-label="Building diagram: floors 9 to 15 under construction with booking open, 8th floor amenities, floors 1 to 7 built and occupied">
+              <div className="st-roof" />
+              {[15, 14, 13, 12, 11, 10, 9].map((f) => (
+                <a key={f} href="#homes" className="st new"><b>{f}</b><span>5 homes</span></a>
+              ))}
+              <a href="#amenities" className="st am"><b>8</b><span>Amenities floor</span></a>
+              {[7, 6, 5, 4, 3, 2, 1].map((f) => (
+                <div key={f} className="st old"><b>{f}</b><span>{f === 4 ? 'Built and occupied' : ''}</span></div>
+              ))}
+              <div className="st gf"><b>G</b><span>Lobby and parking</span></div>
+            </div>
+          </div>
+        </section>
+
         {/* 8. The neighbourhood */}
         <section className="band" id="location">
           <div className="wrap">
