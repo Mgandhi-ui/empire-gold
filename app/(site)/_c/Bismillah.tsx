@@ -53,6 +53,7 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
+  const night = useRef<HTMLDivElement>(null);
   const dl = useRef<HTMLDivElement>(null);
   const dr = useRef<HTMLDivElement>(null);
   const glow = useRef<HTMLDivElement>(null);
@@ -84,9 +85,10 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
       const gap = Math.sin(Math.min(1, open * 1.6) * Math.PI / 2);
       if (beam.current) { beam.current.style.opacity = String(Math.sin(open * Math.PI) * 1); beam.current.style.transform = `scaleX(${0.08 + 3.2 * gap})`; }
       if (glow.current) glow.current.style.opacity = String(Math.sin(open * Math.PI) * 0.9);
-      if (img.current) {
-        img.current.style.transform = `scale(${1.14 - 0.14 * open})`;
-        img.current.style.filter = `brightness(${1 + 0.9 * (1 - open) * gap}) saturate(${0.6 + 0.4 * open})`;
+      if (night.current) {
+        night.current.style.transform = `scale(${1.12 - 0.12 * open})`;
+        // once the doors are open, the lights come on flat by flat, in six waves
+        night.current.querySelectorAll<HTMLElement>('.bd-lights').forEach((el, k) => { el.style.opacity = String(clamp((p - (0.56 + k * 0.055)) / 0.035)); });
       }
       if (cue.current) cue.current.style.opacity = String(1 - clamp(p / 0.03));
     };
@@ -101,10 +103,11 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
   return (
     <section className="bism" ref={root} aria-label="Bismillah ir-Rahman ir-Rahim. Ya Allah.">
       <div className="bism-stage" ref={stage}>
-        <picture>
-          <source media="(max-width: 860px)" srcSet={mobile} />
-          <img ref={img} src={desktop} alt="Empire Gold, a fifteen-storey tower on Dockyard Road, Mazgaon" fetchPriority="high" />
-        </picture>
+        <div className="bd-night" ref={night}>
+          <img className="bd-back" src="/img/night-off.webp" alt="" aria-hidden="true" />
+          <img ref={img} src="/img/night-off.webp" alt="Empire Gold at night, a fifteen-storey tower on Dockyard Road, Mazgaon" fetchPriority="high" />
+          {[0, 1, 2, 3, 4, 5].map((k) => <img key={k} className="bd-lights" src={`/img/light-${k}.webp`} alt="" aria-hidden="true" decoding="async" />)}
+        </div>
         <div className="bd-glow" ref={glow} aria-hidden="true" />
         <div className="bd-beam" ref={beam} aria-hidden="true" />
         <div className="bd-doors" ref={doors}>
