@@ -52,8 +52,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* fonts are served from the site itself, so nothing waits on another server */}
         <link rel="preload" href="/fonts/figtree-400.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href="/fonts/amiri-quran.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossOrigin="" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       </head>
       <body>
