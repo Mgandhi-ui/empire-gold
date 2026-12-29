@@ -56,14 +56,7 @@ const BUILT: [string, string, string[]][] = [
   ['bath', 'Bathrooms', ['Branded sanitaryware', 'Door-height tiles', 'Separate dry and wet areas']],
   ['door', 'Doors and windows', ['Teak-framed doors', 'Aluminium sliding windows']],
   ['bolt', 'Electrical and plumbing', ['Concealed ISI wiring', 'Circuit protection', 'Concealed plumbing']],
-  ['shield', 'Security', ['Manned round the clock', 'CCTV']],
-];
-const BUILDING: [string, string][] = [
-  ['gate', 'Grand lobby and designer gate'],
-  ['car', 'Automated puzzle car parking'],
-  ['park', 'Visitor parking'],
-  ['leaf', 'Plants and trees in the compound'],
-  ['star', 'A full amenities floor'],
+  ['shield', 'Security and parking', ['Manned round the clock', 'CCTV', 'Automated puzzle car parking', 'Visitor parking']],
 ];
 const ICONS: Record<string, JSX.Element> = {
   kitchen: <><rect x="3" y="9" width="18" height="11" rx="1" /><path d="M3 13h18M8 6.5h8M10 4v2.5M14 4v2.5M7 16.5h2" /></>,
@@ -281,13 +274,7 @@ export default async function Home() {
                 </div>
               ))}
             </div>
-            <h3 className="bw-sub">In the building</h3>
-            <ul className="bw-bld">
-              {BUILDING.map(([icon, t]) => (
-                <li key={t}><span className="bw-ic" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[icon]}</svg></span>{t}</li>
-              ))}
-            </ul>
-            <p className="note">The amenities floor is common to all residents. Car parking is allotted separately.</p>
+            <p className="note">Car parking is allotted separately.</p>
           </div>
         </section>
 
