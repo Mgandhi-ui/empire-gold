@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { q } from '@/lib/db';
 import { fmtDate } from '@/lib/core';
-import { P, DISTANCES, SPECS, AMENITIES, FLATS } from '@/lib/project';
+import { P, DISTANCES, FLATS } from '@/lib/project';
 import { PHOTOS } from '@/lib/photos';
 import { Header, Footer } from './_c/Chrome';
 import Film from './_c/Film';
@@ -47,6 +47,37 @@ const HOMES: Home[] = [
     rooms: [['Room', '2.90 × 4.07 m'], ['Kitchen', '2.75 × 2.90 m'], ['Bath', '1.20 × 1.50 m'], ['WC', '0.90 × 1.50 m']],
     where: 'Flat 05 on floors 9 to 15.' },
 ];
+
+
+// "What it is built with": short highlights instead of sentences
+const BUILT: [string, string, string[]][] = [
+  ['kitchen', 'Kitchen', ['Modular kitchen', 'Granite top', 'Stainless-steel sink', 'Tiled dado']],
+  ['floor', 'Floors and walls', ['Vitrified tiles in every room', 'POP-finished walls']],
+  ['bath', 'Bathrooms', ['Branded sanitaryware', 'Door-height tiles', 'Separate dry and wet areas']],
+  ['door', 'Doors and windows', ['Teak-framed doors', 'Aluminium sliding windows']],
+  ['bolt', 'Electrical and plumbing', ['Concealed ISI wiring', 'Circuit protection', 'Concealed plumbing']],
+  ['shield', 'Security', ['Manned round the clock', 'CCTV']],
+];
+const BUILDING: [string, string][] = [
+  ['gate', 'Grand lobby and designer gate'],
+  ['car', 'Automated puzzle car parking'],
+  ['park', 'Visitor parking'],
+  ['leaf', 'Plants and trees in the compound'],
+  ['star', 'A full amenities floor'],
+];
+const ICONS: Record<string, JSX.Element> = {
+  kitchen: <><rect x="3" y="9" width="18" height="11" rx="1" /><path d="M3 13h18M8 6.5h8M10 4v2.5M14 4v2.5M7 16.5h2" /></>,
+  floor: <><rect x="3.5" y="3.5" width="17" height="17" /><path d="M12 3.5v17M3.5 12h17" /></>,
+  bath: <><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2" /></>,
+  door: <><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M4 21h16" /><circle cx="15" cy="12" r=".9" /></>,
+  bolt: <path d="M13 2 5 13.5h6L10 22l9-12h-6l1-8z" />,
+  shield: <><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6l-7-3z" /><path d="m9 12 2 2 4-4" /></>,
+  gate: <><path d="M4 21V9a8 8 0 0 1 16 0v12M4 21h16M12 5v16M8 11v10M16 11v10" /></>,
+  car: <><path d="M5 16V12l2-4.5h10L19 12v4M4 16h16v2.5H4z" /><circle cx="8" cy="16" r="1.4" /><circle cx="16" cy="16" r="1.4" /><path d="M4 21h16" /></>,
+  park: <><rect x="4" y="3.5" width="16" height="17" rx="2" /><path d="M10 16.5V7.5h3a2.5 2.5 0 0 1 0 5h-3" /></>,
+  leaf: <><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" /><path d="M5 19 13 11" /></>,
+  star: <path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.4 7.5 16.8l.9-5L4.8 8.3l5-.7L12 3z" />,
+};
 
 export default async function Home() {
   const { flats, ups } = await load();
@@ -238,9 +269,25 @@ export default async function Home() {
         {/* 7. Built with */}
         <section className="band" id="built">
           <div className="wrap">
-            <h2>What it is built with</h2>
-            <div className="specs">{SPECS.map(([a, b]) => <div key={a}><h3>{a}</h3><p>{b}</p></div>)}</div>
-            <p className="amen"><b>In the building:</b> {AMENITIES.join(', ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}.</p>
+            <div className="intro2">
+              <h2>What it is built with</h2>
+              <p className="lead">Every home is handed over fully done up. Bring your furniture and move in.</p>
+            </div>
+            <div className="bw">
+              {BUILT.map(([icon, t, items]) => (
+                <div className="bw-card" key={t as string}>
+                  <span className="bw-ic" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[icon as string]}</svg></span>
+                  <h3>{t}</h3>
+                  <ul>{(items as string[]).map((x) => <li key={x}>{x}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+            <h3 className="bw-sub">In the building</h3>
+            <ul className="bw-bld">
+              {BUILDING.map(([icon, t]) => (
+                <li key={t}><span className="bw-ic" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[icon]}</svg></span>{t}</li>
+              ))}
+            </ul>
             <p className="note">The amenities floor is common to all residents. Car parking is allotted separately.</p>
           </div>
         </section>

@@ -39,6 +39,7 @@ function Plaque({ side }: { side: 'l' | 'r' }) {
           <p className="bism-ar bd-ya" lang="ar" dir="rtl"><span>يَا</span> <span>اللَّهُ</span></p>
         )}
       </div>
+      <p className="bd-en">{side === 'r' ? 'In the name of Allah, the Most Gracious, the Most Merciful' : 'O Allah'}</p>
       <i className="bd-ring" aria-hidden="true" />
       <i className="bd-shade" aria-hidden="true" />
     </div>
@@ -52,6 +53,8 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
   const dl = useRef<HTMLDivElement>(null);
   const dr = useRef<HTMLDivElement>(null);
   const glow = useRef<HTMLDivElement>(null);
+  const doors = useRef<HTMLDivElement>(null);
+  const beam = useRef<HTMLDivElement>(null);
   const cue = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -73,8 +76,16 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
       if (dr.current) { dr.current.style.transform = `perspective(${persp}px) rotateY(${ang}deg)`; dr.current.style.visibility = hide; }
       st.style.setProperty('--wall', String(0.92 * (1 - open)));
       st.style.setProperty('--dark', String(Math.sin((ang * Math.PI) / 180) * 0.7));
+      // stepping through: the doors come toward you as they open, light pours through the gap,
+      // and the building comes out of that light
+      const gap = Math.sin(Math.min(1, open * 1.6) * Math.PI / 2);
+      if (doors.current) doors.current.style.transform = `scale(${1 + 0.22 * open * open})`;
+      if (beam.current) { beam.current.style.opacity = String(Math.sin(open * Math.PI) * 1); beam.current.style.transform = `scaleX(${0.08 + 3.2 * gap})`; }
       if (glow.current) glow.current.style.opacity = String(Math.sin(open * Math.PI) * 0.9);
-      if (img.current) img.current.style.transform = `scale(${1.1 - 0.1 * open})`;
+      if (img.current) {
+        img.current.style.transform = `scale(${1.14 - 0.14 * open})`;
+        img.current.style.filter = `brightness(${1 + 0.9 * (1 - open) * gap}) saturate(${0.6 + 0.4 * open})`;
+      }
       if (cue.current) cue.current.style.opacity = String(1 - clamp(p / 0.03));
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(run); };
@@ -93,7 +104,8 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
           <img ref={img} src={desktop} alt="Empire Gold, a fifteen-storey tower on Dockyard Road, Mazgaon" fetchPriority="high" />
         </picture>
         <div className="bd-glow" ref={glow} aria-hidden="true" />
-        <div className="bd-doors">
+        <div className="bd-beam" ref={beam} aria-hidden="true" />
+        <div className="bd-doors" ref={doors}>
           <div className="bd-door bd-l" ref={dl}><Plaque side="l" /></div>
           <div className="bd-door bd-r" ref={dr}><Plaque side="r" /></div>
         </div>
