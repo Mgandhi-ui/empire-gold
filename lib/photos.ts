@@ -4,8 +4,8 @@ export type Slot = { file: string | null; shot: string };
 
 export const PHOTOS = {
   front:    { file: null, shot: 'The building front, from across the road, in daylight' },
-  gate:     { file: 'eg-garden-1.jpg', shot: 'The compound with palms and plants, retouched photo' },
-  drive:    { file: 'eg-garden-2.jpg', shot: 'The drive and parking, retouched photo' },
+  gate:     { file: 'eg-garden-1b.jpg', shot: 'The paved compound with palms, retouched photo' },
+  drive:    { file: 'eg-garden-2b.jpg', shot: 'The drive and parking, retouched photo' },
   entrance: { file: 'eg-entrance.jpg', shot: 'The entrance, retouched photo' },
   lobby:    { file: 'eg-lobby-1f.jpg', shot: 'The lobby, furnished (artistic impression)' },
   lobby2:   { file: 'eg-lobby-2f.jpg', shot: 'Lobby seating, furnished (artistic impression)' },

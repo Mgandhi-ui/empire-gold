@@ -141,7 +141,7 @@ export default async function Home() {
             <p className="claim"><strong>A private, gated compound.</strong> Your own drive, parking and greenery behind the gate, a quiet space set back from the street.</p>
             <div className="g3 g6">
               <figure><Photo k="drive" ratio="3/4" alt="The private paved compound inside the Empire Gold gate" /><figcaption>The private compound</figcaption></figure>
-              <figure><Photo k="gate" ratio="3/4" alt="Palms and plants inside the compound" /><figcaption>Parking and greenery, inside the gate</figcaption></figure>
+              <figure><Photo k="gate" ratio="3/4" alt="Palms and plants along the wall of the paved compound" /><figcaption>Parking and greenery, inside the gate</figcaption></figure>
               <figure><Photo k="lobby2" ratio="3/4" alt="Seating in the lobby" /><figcaption>Lobby seating</figcaption></figure>
               <figure><Photo k="lift" ratio="3/4" alt="Lift lobby with two lifts" /><figcaption>The lift lobby</figcaption></figure>
             </div>
