@@ -38,11 +38,11 @@ const HOMES: Home[] = [
   { key: '1bhk', name: '1 BHK', size: '442 sq.ft RERA carpet', usable: '401 sq.ft', plan: '/img/plan2d-04-b.jpg', alt: 'Plan of flat 04, a 1 BHK',
     line: 'A living room long enough for a sofa and a dining table, a bedroom of its own, and the bath and WC kept separate.',
     rooms: [['Living', '5.40 × 3.05 m'], ['Bedroom', '2.75 × 2.90 m'], ['Kitchen', '2.10 × 3.05 m'], ['Bath', '1.50 × 1.50 m'], ['WC', '0.90 × 1.50 m']],
-    where: 'Flat 04 on floors 9 to 15, on the Mazagon Dock side.', dock: true },
+    where: 'Flat 04 on floors 9 to 15.' },
   { key: '1rk-05', name: '1 RK', size: '296 sq.ft RERA carpet', usable: '269 sq.ft', plan: '/img/plan2d-05-b.jpg', alt: 'Plan of flat 05, a 1 RK',
     line: 'One good-sized room with a kitchen big enough to eat in, and the bath and WC kept separate.',
     rooms: [['Room', '2.90 × 4.07 m'], ['Kitchen', '2.75 × 2.90 m'], ['Bath', '1.20 × 1.50 m'], ['WC', '0.90 × 1.50 m']],
-    where: 'Flat 05 on floors 9 to 15, on the Mazagon Dock side.', dock: true },
+    where: 'Flat 05 on floors 9 to 15.' },
 ];
 
 export default async function Home() {
