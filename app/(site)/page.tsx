@@ -116,6 +116,9 @@ export default async function Home() {
                 <div className="hf-reg"><dt>{P.rera}</dt><dd>MahaRERA registration</dd></div>
               </dl>
             </div>
+            <figure className="h2tower">
+              <img src="/img/tower-white.webp" alt="Empire Gold, the fifteen-storey building on Dockyard Road, Mazgaon" loading="lazy" decoding="async" />
+            </figure>
           </div>
         </section>
 
