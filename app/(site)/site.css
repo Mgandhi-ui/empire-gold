@@ -345,3 +345,15 @@ img{max-width:100%;display:block}
 @media(max-width:860px){.g6 figure:first-child{grid-column:1/3}.g6 figure:first-child .ph{aspect-ratio:4/3!important}}
 .rooms li.tot{border-top:1px solid var(--ink);font-weight:600;margin-top:4px;padding-top:10px}
 .rooms li.tot span{color:var(--ink)}
+/* plan viewer: 3D view with a 2D plan toggle */
+.home .plan{display:block;position:relative;padding:clamp(12px,2vw,24px) clamp(12px,2vw,24px) 0}
+.home .plan input{position:absolute;opacity:0;pointer-events:none}
+.home .plan .views img{width:100%;height:auto;max-height:520px;object-fit:contain;display:block;margin:0 auto}
+.home .plan .views .v2{display:none;padding:8px 0}
+.home .plan .r2:checked~.views .v3{display:none}
+.home .plan .r2:checked~.views .v2{display:block}
+.home .plan .vt{display:flex;justify-content:center;gap:4px;padding:14px 0 16px}
+.home .plan .vt label{cursor:pointer;font-size:14px;padding:8px 18px;border:1px solid var(--line);color:var(--muted);user-select:none}
+.home .plan .r3:checked~.vt .l3,.home .plan .r2:checked~.vt .l2{background:var(--ink);border-color:var(--ink);color:#fff}
+.home .plan .r3:focus-visible~.vt .l3,.home .plan .r2:focus-visible~.vt .l2{outline:2px solid var(--ochre);outline-offset:2px}
+@media(max-width:860px){.home .plan .views img{max-height:420px}}

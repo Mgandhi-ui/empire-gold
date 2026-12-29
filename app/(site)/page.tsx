@@ -143,7 +143,18 @@ export default async function Home() {
             </div>
             {HOMES.map((h, i) => (
               <article className={`home${i % 2 ? ' flip' : ''}`} key={h.key}>
-                <div className="plan"><img src={h.plan} alt={h.alt} loading="lazy" /></div>
+                <div className="plan">
+                  <input type="radio" className="r3" id={`v3-${h.key}`} name={`v-${h.key}`} defaultChecked />
+                  <input type="radio" className="r2" id={`v2-${h.key}`} name={`v-${h.key}`} />
+                  <div className="views">
+                    <img className="v3" src={h.plan.replace('.jpg', '-3d.jpg')} alt={`3D view of the ${h.name} layout, furnished`} loading="lazy" />
+                    <img className="v2" src={h.plan} alt={h.alt} loading="lazy" />
+                  </div>
+                  <div className="vt" role="group" aria-label="Plan view">
+                    <label htmlFor={`v3-${h.key}`} className="l3">3D view</label>
+                    <label htmlFor={`v2-${h.key}`} className="l2">2D plan</label>
+                  </div>
+                </div>
                 <div>
                   <h3>{h.name}</h3>
                   <span className="sz">{h.size}</span>
@@ -153,7 +164,7 @@ export default async function Home() {
                 </div>
               </article>
             ))}
-            <p className="note">Usable space is derived from the BMC sanctioned plans.</p>
+            <p className="note">Usable space is derived from the BMC sanctioned plans. 3D views are artistic impressions; furniture is shown for scale.</p>
           </div>
         </section>
 
