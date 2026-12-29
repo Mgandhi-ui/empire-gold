@@ -174,7 +174,6 @@ export default async function Home() {
               <figure><Photo k="lobby2" ratio="3/4" alt="Seating in the lobby" /><figcaption>Lobby seating</figcaption></figure>
               <figure><Photo k="lift" ratio="3/4" alt="Lift lobby with two lifts" /><figcaption>The lift lobby</figcaption></figure>
             </div>
-            <p className="note g6note">Photographs of the building as it stands today, retouched to remove the construction netting and clutter. Lobby furniture is an artistic impression.</p>
           </div>
         </section>
 
