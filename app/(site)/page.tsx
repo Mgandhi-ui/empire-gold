@@ -239,7 +239,7 @@ export default async function Home() {
                 <ul className="dist" style={{ marginTop: 0 }}>{DISTANCES.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul>
                 <a className="btn btn-line" href={P.mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a>
               </div>
-              <img src="/img/map.jpg" alt="Map showing Empire Gold near Dockyard Road station and Joseph Baptista Garden" loading="lazy" />
+              <img src="/img/map-v2.jpg" alt="Map showing Empire Gold near Dockyard Road station and Joseph Baptista Garden" loading="lazy" />
             </div>
           </div>
         </section>
