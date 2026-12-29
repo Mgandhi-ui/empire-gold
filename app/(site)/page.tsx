@@ -87,7 +87,6 @@ export default async function Home() {
           <div className="wrap">
             <p className="faith-ar" lang="ar" dir="rtl">مَا شَاءَ اللَّهُ</p>
             <h2>A home built around your deen</h2>
-            <p className="lead">Built by a Muslim developer, lived in by Muslim families, with namaz inside the building.</p>
             <figure className="faith-ph"><Photo k="prayer" ratio="16/9" alt="The namaz and learning centre on the amenities floor" /><figcaption>The namaz and learning centre, amenities floor. Artistic impression.</figcaption></figure>
             <ul className="faith-pts">
               <li><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-6" y="-6" width="12" height="12" /><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /></svg><div><b>Five namaz, a lift ride away</b></div></li>
