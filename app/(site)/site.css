@@ -373,4 +373,4 @@ img{max-width:100%;display:block}
 @media(max-width:860px){.g6 .ph,.g6 figure:first-child .ph{aspect-ratio:3/4!important}}
 .viewfilm{margin-top:clamp(28px,4vw,48px);background:#111}
 .viewfilm video{display:block;width:100%;aspect-ratio:816/464;object-fit:cover}
-@media(max-width:860px){.viewfilm{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}.viewfilm video{aspect-ratio:1/1}}
+@media(max-width:860px){.viewfilm{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}}

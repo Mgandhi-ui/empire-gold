@@ -173,12 +173,12 @@ export default async function Home() {
           <div className="wrap">
             <div className="intro2">
               <h2>The view from Empire Gold</h2>
-              <p className="lead">Drone footage taken over the building: the harbour, the green hill next door and the neighbourhood around it.</p>
+              <p className="lead">Drone footage around the building, with Empire Gold marked: the harbour side, the green hill next door and the city side.</p>
             </div>
             <div className="viewfilm">
-              <Film src="/img/drone-view.mp4" poster="/img/drone-view.jpg" label="Drone footage of the view around Empire Gold, Mazgaon" />
+              <Film src="/img/drone-marked.mp4" poster="/img/drone-marked.jpg" label="Drone footage of the view around Empire Gold, Mazgaon" />
             </div>
-            <p className="note">Actual drone footage of the site. The view from each flat depends on its floor and side.</p>
+            <p className="note">Actual drone footage of the site. The blue sheeting on the roof marked Empire Gold is a temporary cover. The view from each flat depends on its floor and side.</p>
           </div>
         </section>
 
