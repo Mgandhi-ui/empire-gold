@@ -19,9 +19,11 @@ export const metadata: Metadata = {
   // staging must never be indexed; only the live site is
   robots: LIVE ? { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } } : { index: false, follow: false },
   openGraph: { type: 'website', url: '/', siteName: 'Empire Gold, Mazgaon', title: TITLE, description: DESC, locale: 'en_IN',
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Empire Gold, a fifteen-storey building on Dockyard Road, Mazgaon' }] },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/og.jpg'] },
+    images: [{ url: '/og-night.jpg', width: 1200, height: 630, alt: 'Empire Gold, a fifteen-storey building on Dockyard Road, Mazgaon' }] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/og-night.jpg'] },
   formatDetection: { telephone: false },
+  // Search Console / Bing ownership tags, set in Vercel when the accounts are ready
+  verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFY || undefined, other: process.env.NEXT_PUBLIC_BING_VERIFY ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFY } : undefined },
 };
 export const viewport: Viewport = { themeColor: '#FFFFFF', width: 'device-width', initialScale: 1 };
 
@@ -34,7 +36,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebSite', '@id': `${SITE}/#website`, url: SITE, name: 'Empire Gold, Mazgaon', inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#developer` } },
     org,
-    { '@type': 'ApartmentComplex', '@id': `${SITE}/#building`, name: 'Empire Gold', url: SITE, image: `${SITE}/og.jpg`,
+    { '@type': 'ApartmentComplex', '@id': `${SITE}/#building`, name: 'Empire Gold', url: SITE, image: `${SITE}/og-night.jpg`,
       description: '15-storey residential building on Dockyard Road, Mazgaon, Mumbai. 1 RK and 1 BHK flats handed over fully done up, a full amenities floor and a namaz centre. MahaRERA P51900008690.',
       address: place, hasMap: P.mapsUrl, telephone: P.phones[0], numberOfAccommodationUnits: 35,
       containsPlace: [

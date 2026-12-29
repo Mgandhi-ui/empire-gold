@@ -23,4 +23,4 @@ export function middleware(req: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ['/((?!api/|_next/|img/|favicon|og.jpg|robots.txt|sitemap.xml|icon).*)'] };
+export const config = { matcher: ['/((?!api/|_next/|img/|favicon|og-night.jpg|robots.txt|sitemap.xml|icon).*)'] };
