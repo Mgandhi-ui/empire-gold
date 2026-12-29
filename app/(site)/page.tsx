@@ -138,11 +138,26 @@ export default async function Home() {
         <section className="band stone" id="homes">
           <div className="wrap">
             <div className="homes-intro">
-              <h2>Homes planned to the last foot</h2>
-              <p className="lead" style={{ marginTop: 0 }}>Every home is compact. What matters is how the space is used: rooms you can actually furnish, a kitchen of its own, and the bath and WC split so two people can get ready at once.</p>
+              <h2>5 homes on every floor, in 4 layouts</h2>
+              <p className="lead" style={{ marginTop: 0 }}>Floors 9 to 15 all follow the same plan. Flats 01 and 02 share one layout; flats 03, 04 and 05 each have their own. Tap a flat to see its layout.</p>
+            </div>
+            <div className="flatkey" role="list" aria-label="The five flats on a typical floor">
+              {[
+                ['01', 0], ['02', 0], ['03', 1], ['04', 2], ['05', 3],
+              ].map(([no, li]) => {
+                const h = HOMES[li as number];
+                return (
+                  <a key={no as string} href={`#layout-${(li as number) + 1}`} className={`fk l${(li as number) + 1}`} role="listitem">
+                    <span className="fk-no">{no}</span>
+                    <span className="fk-type">{h.name}</span>
+                    <span className="fk-sz">{h.size}</span>
+                    <span className="fk-lay">Layout {(li as number) + 1}</span>
+                  </a>
+                );
+              })}
             </div>
             {HOMES.map((h, i) => (
-              <article className={`home${i % 2 ? ' flip' : ''}`} key={h.key}>
+              <article className={`home${i % 2 ? ' flip' : ''}`} key={h.key} id={`layout-${i + 1}`}>
                 <div className="plan">
                   <input type="radio" className="r3" id={`v3-${h.key}`} name={`v-${h.key}`} defaultChecked />
                   <input type="radio" className="r2" id={`v2-${h.key}`} name={`v-${h.key}`} />
@@ -156,6 +171,7 @@ export default async function Home() {
                   </div>
                 </div>
                 <div>
+                  <span className={`lay l${i + 1}`}>Layout {i + 1} of 4</span>
                   <h3>{h.name}</h3>
                   <span className="sz">{h.size}</span>
                   <p className="d">{h.line}</p>
