@@ -85,7 +85,6 @@ export default async function Home() {
         {/* 1b. Faith */}
         <section className="band faith" id="faith">
           <div className="wrap">
-            <p className="faith-ar" lang="ar" dir="rtl">مَا شَاءَ اللَّهُ</p>
             <h2>A home built around your deen</h2>
             <figure className="faith-ph"><Photo k="prayer" ratio="16/9" alt="The namaz and learning centre on the amenities floor" /><figcaption>The namaz and learning centre, amenities floor. Artistic impression.</figcaption></figure>
             <ul className="faith-pts">
