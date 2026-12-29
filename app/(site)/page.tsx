@@ -139,8 +139,12 @@ export default async function Home() {
           <div className="wrap">
             <div className="homes-intro">
               <h2>5 homes on every floor, in 4 layouts</h2>
-              <p className="lead" style={{ marginTop: 0 }}>Floors 9 to 15 all follow the same plan. Flats 01 and 02 share one layout; flats 03, 04 and 05 each have their own. Tap a flat to see its layout.</p>
+              <p className="lead" style={{ marginTop: 0 }}>Floors 9 to 15 all follow the same plan. Flats 01 and 02 share one layout; flats 03, 04 and 05 each have their own. Tap a flat below to see its layout.</p>
             </div>
+            <figure className="keyplan">
+              <a href="/img/typical-floor.jpg" target="_blank" rel="noopener"><img src="/img/typical-floor.jpg" alt="Typical floor plan, 9th to 15th floor, with the five flats numbered and coloured by layout" loading="lazy" /></a>
+              <figcaption>Typical floor plan, 9th to 15th floor. Each colour is one layout. Tap the plan to open it full size.</figcaption>
+            </figure>
             <div className="flatkey" role="list" aria-label="The five flats on a typical floor">
               {[
                 ['01', 0], ['02', 0], ['03', 1], ['04', 2], ['05', 3],
@@ -221,8 +225,8 @@ export default async function Home() {
         {/* 6. Choose a floor */}
         <section className="band" id="floors">
           <div className="wrap">
-            <h2>Choose a floor</h2>
-            <p className="lead">Open a floor to see its homes and the plan.</p>
+            <h2>Availability by floor</h2>
+            <p className="lead">Every floor from 9 to 15 has the same five flats. Open a floor to see which are available.</p>
             <Floors flats={flats} />
           </div>
         </section>
