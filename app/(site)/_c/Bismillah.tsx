@@ -40,7 +40,7 @@ function Plaque({ side }: { side: 'l' | 'r' }) {
             <p className="bism-ar bd-ya" lang="ar" dir="rtl"><span>يَا</span> <span>اللَّهُ</span></p>
           )}
           <i className="bd-div" aria-hidden="true" />
-          <p className="bd-en">{side === 'r' ? 'In the name of Allah, the Most Gracious, the Most Merciful' : 'O Allah'}</p>
+          <p className="bd-en">{side === 'r' ? 'In the name of Allah, the Most Gracious, the Most Merciful' : 'Ya Allah'}</p>
         </div>
       </div>
       <i className="bd-ring" aria-hidden="true" />
