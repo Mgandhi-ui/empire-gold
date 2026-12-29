@@ -66,7 +66,7 @@ export default async function Home() {
                 <li>Budget-friendly homes in Mazgaon</li>
                 <li>Handed over fully done up, ready to move in</li>
               </ul>
-              <p className="h2types">1 RK, 1 BHK and jodi options</p>
+              <p className="h2types">1 RK and 1 BHK homes</p>
               <p className="h2book">Booking now open from the 9th floor up. Limited flats.</p>
               <div className="acts">
                 <a className="btn btn-gold" href={wa('Hi, I would like to know more about Empire Gold, Mazgaon.')} target="_blank" rel="noopener">WhatsApp us</a>
@@ -149,7 +149,7 @@ export default async function Home() {
               ].map(([no, li]) => {
                 const h = HOMES[li as number];
                 return (
-                  <a key={no as string} href={`#layout-${(li as number) + 1}`} className={`fk l${(li as number) + 1}`} role="listitem">
+                  <a key={no as string} href={`#layout-${(li as number) + 1}`} className={`fk ly${(li as number) + 1}`} role="listitem">
                     <span className="fk-no">{no}</span>
                     <span className="fk-type">{h.name}</span>
                     <span className="fk-sz">{h.size}</span>
@@ -159,7 +159,7 @@ export default async function Home() {
               })}
             </div>
             {HOMES.map((h, i) => (
-              <article className={`home${i % 2 ? ' flip' : ''}`} key={h.key} id={`layout-${i + 1}`}>
+              <article className={`home hcard ly${i + 1}`} key={h.key} id={`layout-${i + 1}`}>
                 <div className="plan">
                   <input type="radio" className="r3" id={`v3-${h.key}`} name={`v-${h.key}`} defaultChecked />
                   <input type="radio" className="r2" id={`v2-${h.key}`} name={`v-${h.key}`} />
@@ -172,13 +172,15 @@ export default async function Home() {
                     <label htmlFor={`v2-${h.key}`} className="l2">2D plan</label>
                   </div>
                 </div>
-                <div>
-                  <span className={`lay l${i + 1}`}>Layout {i + 1} of 4</span>
+                <div className="info">
+                  <p className="hc-lay"><span className="hc-n">{i + 1}</span>Layout {i + 1} of 4<span className="hc-where">{h.where.replace(' on floors', ', floors').replace(/\.$/, '')}</span></p>
                   <h3>{h.name}</h3>
-                  <span className="sz">{h.size}</span>
-                  <p className="d">{h.line}</p>
-                  <ul className="rooms">{h.rooms.map(([a, b], k) => <li key={k}><span>{a}</span>{b}</li>)}<li className="tot"><span>Usable space</span>{h.usable}</li></ul>
-                  <p className="where">{h.where}</p>
+                  <dl className="hc-stats">
+                    <div><dt>{h.size.replace(' RERA carpet', '')}</dt><dd>RERA carpet</dd></div>
+                    <div><dt>{h.usable}</dt><dd>Usable space</dd></div>
+                  </dl>
+                  <p className="hc-d">{h.line}</p>
+                  <ul className="hc-rooms">{h.rooms.map(([a, b], k) => <li key={k}><span>{a}</span>{b}</li>)}</ul>
                 </div>
               </article>
             ))}
