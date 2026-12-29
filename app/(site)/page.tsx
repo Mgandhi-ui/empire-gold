@@ -283,7 +283,6 @@ export default async function Home() {
           <div className="wrap">
             <div className="intro2">
               <h2>The view from Empire Gold</h2>
-              <p className="lead">Three short drone clips, one for each side. Empire Gold is marked in every clip.</p>
             </div>
             <div className="sides">
               {[
