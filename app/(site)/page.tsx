@@ -225,28 +225,33 @@ export default async function Home() {
         </section>
 
         {/* 6. Floor by floor */}
-        <section className="band" id="floors">
-          <div className="wrap stack-wrap">
-            <div className="stack-intro">
-              <h2>Choose your floor</h2>
-              <p className="lead">Fifteen storeys. Floors 1 to 7 are built and lived in. Above them is the amenities floor, and above that, floors 9 to 15, where your home will be.</p>
-              <ul className="stack-key">
-                <li><i className="k-new" />Floors 9 to 15: under construction, booking open</li>
-                <li><i className="k-am" />Amenities floor: for all residents</li>
-                <li><i className="k-old" />Floors 1 to 7: built and occupied</li>
-              </ul>
+        <section className="band ink" id="floors">
+          <div className="wrap elev-wrap">
+            <div className="elev-intro">
+              <h2>Seven floors lived in. Seven more rising.</h2>
+              <p className="lead">Empire Gold is not a drawing. The first seven floors are finished and families already live in them. Your home is in the seven floors above the amenities floor.</p>
               <a className="btn btn-gold" href="#homes">See the homes on floors 9 to 15</a>
             </div>
-            <div className="stack" role="img" aria-label="Building diagram: floors 9 to 15 under construction with booking open, 8th floor amenities, floors 1 to 7 built and occupied">
-              <div className="st-roof" />
-              {[15, 14, 13, 12, 11, 10, 9].map((f) => (
-                <a key={f} href="#homes" className="st new"><b>{f}</b><span>5 homes</span></a>
+            <div className="elev" role="img" aria-label="Building elevation: floors 9 to 15 under construction with booking open, amenities floor, floors 1 to 7 built and lived in, ground floor lobby and parking">
+              <div className="ev-roof" style={{ gridRow: 1 }} />
+              {[15, 14, 13, 12, 11, 10, 9].map((f, i) => (
+                <a key={f} href="#homes" className="ev-fl new" style={{ gridRow: i + 2 }}>
+                  <b>{f}</b>
+                  <span className="ev-w">{['01', '02', '03', '04', '05'].map((n) => <i key={n}>{n}</i>)}</span>
+                </a>
               ))}
-              <a href="#amenities" className="st am"><b>8</b><span>Amenities floor</span></a>
-              {[7, 6, 5, 4, 3, 2, 1].map((f) => (
-                <div key={f} className="st old"><b>{f}</b><span>{f === 4 ? 'Built and occupied' : ''}</span></div>
+              <a href="#amenities" className="ev-fl am" style={{ gridRow: 9 }}><b>8</b><span className="ev-am">Gym, namaz hall, office, kids&apos; deck</span></a>
+              {[7, 6, 5, 4, 3, 2, 1].map((f, i) => (
+                <div key={f} className="ev-fl old" style={{ gridRow: i + 10 }}>
+                  <b>{f}</b>
+                  <span className="ev-w">{[1, 2, 3, 4, 5].map((n) => <i key={n} />)}</span>
+                </div>
               ))}
-              <div className="st gf"><b>G</b><span>Lobby and parking</span></div>
+              <div className="ev-fl gf" style={{ gridRow: 17 }}><b>G</b><span className="ev-gate" /></div>
+              <div className="ev-br br-new" style={{ gridRow: '2 / 9' }}><strong>Floors 9 to 15</strong><span>Under construction. Booking open.</span></div>
+              <div className="ev-br br-am" style={{ gridRow: 9 }}><strong>Amenities floor</strong><span>For every resident</span></div>
+              <div className="ev-br br-old" style={{ gridRow: '10 / 17' }}><strong>Floors 1 to 7</strong><span>Built, sold and lived in</span></div>
+              <div className="ev-br br-gf" style={{ gridRow: 17 }}><strong>Ground</strong><span>Lobby and parking</span></div>
             </div>
           </div>
         </section>
