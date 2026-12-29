@@ -102,7 +102,7 @@ export default async function Home() {
               <h1><span className="h1-kick">Empire Gold, Mazgaon</span>Small housing, done right</h1>
               <ul className="h2marks">
                 <li>Budget-friendly homes in Mazgaon</li>
-                <li>Handed over fully done up, ready to move in</li>
+                <li>Handed over fully done up, just bring your furniture</li>
               </ul>
               <p className="h2types">1 RK and 1 BHK flats on Dockyard Road</p>
               <p className="h2book">Booking now open from the 9th floor up. Limited flats.</p>
