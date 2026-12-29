@@ -371,3 +371,5 @@ img{max-width:100%;display:block}
 .g6 figure,.g6 figure:first-child,.g6 figure:nth-child(n+4){grid-column:auto!important}
 @media(min-width:861px){.g6 .ph{aspect-ratio:4/3!important}}
 @media(max-width:860px){.g6 .ph,.g6 figure:first-child .ph{aspect-ratio:3/4!important}}
+.viewfilm{margin-top:clamp(28px,4vw,48px);background:#111}
+.viewfilm video{display:block;width:100%;aspect-ratio:816/464;object-fit:cover}

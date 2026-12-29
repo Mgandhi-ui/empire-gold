@@ -2,7 +2,6 @@
 import { planFor } from '@/lib/project';
 
 type Flat = { no: string; floor: number; type: string; sqft: number; booked: boolean };
-const dock = (h: Flat) => h.floor >= 9 && h.floor <= 15 && /0[45]$/.test(h.no);
 const ord = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
 const NOTE: Record<number, string> = { 15: 'The top floor.' };
 
@@ -27,7 +26,7 @@ export default function Floors({ flats }: { flats: Flat[] }) {
               <div>
                 <ul className="homes">
                   {homes.map((h) => (
-                    <li key={h.no} className={h.booked ? 'sold' : ''}><b>Flat {h.no}{dock(h) && <i className="dk" title="Mazagon Dock side" />}</b><span>{h.type}, {h.sqft} sq.ft RERA carpet</span></li>
+                    <li key={h.no} className={h.booked ? 'sold' : ''}><b>Flat {h.no}</b><span>{h.type}, {h.sqft} sq.ft RERA carpet</span></li>
                   ))}
                 </ul>
                 {NOTE[n] && <p className="cap" style={{ marginTop: 14 }}>{NOTE[n]}</p>}

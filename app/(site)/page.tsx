@@ -4,6 +4,7 @@ import { fmtDate } from '@/lib/core';
 import { P, DISTANCES, SPECS, AMENITIES, FLATS } from '@/lib/project';
 import { PHOTOS } from '@/lib/photos';
 import { Header, Footer } from './_c/Chrome';
+import Film from './_c/Film';
 import Floors from './_c/Floors';
 import Photo from './_c/Photo';
 import EnquiryForm from './_c/EnquiryForm';
@@ -25,7 +26,7 @@ async function load() {
 const wa = (text: string) => `https://wa.me/${P.whatsapp}?text=${encodeURIComponent(text)}`;
 
 // Room sizes are read off the architect's drawings, in metres.
-type Home = { key: string; name: string; size: string; usable: string; plan: string; alt: string; line: string; rooms: [string, string][]; where: string; dock?: boolean };
+type Home = { key: string; name: string; size: string; usable: string; plan: string; alt: string; line: string; rooms: [string, string][]; where: string };
 const HOMES: Home[] = [
   { key: '1rk-01', name: '1 RK', size: '298 sq.ft RERA carpet', usable: '271 sq.ft', plan: '/img/plan2d-01-b.jpg', alt: 'Plan of flat 01, a 1 RK',
     line: 'A wide main room, a separate kitchen, and the bath and WC kept apart.',
@@ -159,7 +160,7 @@ export default async function Home() {
                   <span className="sz">{h.size}</span>
                   <p className="d">{h.line}</p>
                   <ul className="rooms">{h.rooms.map(([a, b], k) => <li key={k}><span>{a}</span>{b}</li>)}<li className="tot"><span>Usable space</span>{h.usable}</li></ul>
-                  <p className="where">{h.dock && <i aria-hidden="true" />}{h.where}</p>
+                  <p className="where">{h.where}</p>
                 </div>
               </article>
             ))}
@@ -167,17 +168,17 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 5. Which side */}
-        <section className="band" id="dock">
-          <div className="wrap dock">
-            <figure style={{ margin: 0 }}>
-              <img src="/img/living-a.jpg" alt="A furnished 1 BHK living room with a wide window toward the Mazagon Dock crane and the harbour" loading="lazy" />
-              <figcaption className="cap">Artistic impression of a furnished dock-side 1 BHK. Furniture and décor are not part of the sale, and the view differs by floor.</figcaption>
-            </figure>
-            <div>
-              <h2>Flats 04 and 05 face the dock</h2>
-              <p className="lead">On floors 9 to 15, the 04 and 05 homes sit on the Mazagon Dock side of the building, looking toward the dock and the harbour beyond it.</p>
+        {/* 5. The view */}
+        <section className="band" id="view">
+          <div className="wrap">
+            <div className="intro2">
+              <h2>The view from Empire Gold</h2>
+              <p className="lead">Drone footage taken over the building: the harbour, the green hill next door and the neighbourhood around it.</p>
             </div>
+            <div className="viewfilm">
+              <Film src="/img/drone-view.mp4" poster="/img/drone-view.jpg" label="Drone footage of the view around Empire Gold, Mazgaon" />
+            </div>
+            <p className="note">Actual drone footage of the site. The view from each flat depends on its floor and side.</p>
           </div>
         </section>
 
@@ -185,7 +186,7 @@ export default async function Home() {
         <section className="band stone" id="floors">
           <div className="wrap">
             <h2>Choose a floor</h2>
-            <p className="lead">Open a floor to see its homes and the plan. A small square marks the dock-side flats.</p>
+            <p className="lead">Open a floor to see its homes and the plan.</p>
             <Floors flats={flats} />
           </div>
         </section>
