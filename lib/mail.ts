@@ -16,6 +16,7 @@ export async function sendMail(to: string | string[], subject: string, text: str
 
 /** A short note to the sales team (LEAD_ALERT_TO, comma separated) when a new lead or broker application arrives. */
 export async function alertTeam(subject: string, text: string) {
-  const to = process.env.LEAD_ALERT_TO;
-  if (to) await sendMail(to, subject, text).catch(() => false);
+  // every website enquiry reaches Mustanshir, plus anyone listed in LEAD_ALERT_TO
+  const to = [...new Set(['mgandhi@bombaysurgical.com', ...(process.env.LEAD_ALERT_TO ?? '').split(',').map((s) => s.trim()).filter(Boolean)])];
+  await sendMail(to, subject, text).catch(() => false);
 }
