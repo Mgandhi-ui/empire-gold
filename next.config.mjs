@@ -12,7 +12,9 @@ export default {
     ];
     return [
       { source: '/:path*', headers: security },
-      { source: '/img/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }] },
+      // images change name when they change, so browsers may keep them for a week; fonts never change
+      { source: '/img/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] },
+      { source: '/fonts/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     ];
   },
 };

@@ -226,13 +226,13 @@ export default async function Home() {
               <a href="/img/typical-floor-c.jpg" target="_blank" rel="noopener"><img src="/img/typical-floor-c.jpg" alt="Typical floor plan, 9th to 15th floor, with the five flats numbered and coloured by layout" loading="lazy" /></a>
               <figcaption>Typical floor plan, 9th to 15th floor. Each colour is one layout. Tap the plan to open it full size.</figcaption>
             </figure>
-            <div className="flatkey" role="list" aria-label="The five flats on a typical floor">
+            <div className="flatkey" aria-label="The five flats on a typical floor">
               {[
                 ['01', 0], ['02', 0], ['03', 1], ['04', 2], ['05', 3],
               ].map(([no, li]) => {
                 const h = HOMES[li as number];
                 return (
-                  <a key={no as string} href={`#layout-${(li as number) + 1}`} className={`fk ly${(li as number) + 1}`} role="listitem">
+                  <a key={no as string} href={`#layout-${(li as number) + 1}`} className={`fk ly${(li as number) + 1}`}>
                     <span className="fk-no">{no}</span>
                     <span className="fk-type">{h.name}</span>
                     <span className="fk-sz">{h.size}</span>
@@ -326,7 +326,7 @@ export default async function Home() {
               <figure><Photo k="street" ratio="4/3" /><figcaption>Outside the gate</figcaption></figure>
               <figure><Photo k="garden" ratio="4/3" /><figcaption>Joseph Baptista Garden</figcaption></figure>
             </div>
-            <a className="loc-map" href={P.mapsUrl} target="_blank" rel="noopener" aria-label="Open Empire Gold in Google Maps">
+            <a className="loc-map" href={P.mapsUrl} target="_blank" rel="noopener">
               <img src="/img/map-v2.jpg" alt="Map showing Empire Gold near Dockyard Road station and Joseph Baptista Garden" loading="lazy" />
               <span className="loc-pin">Open in Google Maps</span>
             </a>

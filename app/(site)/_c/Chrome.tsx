@@ -11,7 +11,7 @@ export function Header() {
   return (
     <header className="hdr">
       <div className="wrap">
-        <Link className="logo" href="/" aria-label="Empire Gold, home">
+        <Link className="logo" href="/">
           <span className="lg-name">Empire Gold</span>
           <span className="lg-sub">Dockyard Road, Mazgaon</span>
         </Link>

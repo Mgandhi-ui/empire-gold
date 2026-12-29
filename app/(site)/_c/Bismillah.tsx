@@ -64,6 +64,10 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
   useEffect(() => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (still) root.current?.classList.add('still');
+    // the night pictures behind the doors load after the page itself, or at the first scroll, so the doors appear first
+    const load = () => night.current?.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((im) => { im.src = im.dataset.src!; im.removeAttribute('data-src'); });
+    if (document.readyState === 'complete') window.setTimeout(load, 300); else window.addEventListener('load', () => window.setTimeout(load, 300), { once: true });
+    window.addEventListener('scroll', load, { once: true, passive: true });
     let raf = 0;
     const run = () => {
       raf = 0;
@@ -86,6 +90,8 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
       if (beam.current) { beam.current.style.opacity = String(Math.sin(open * Math.PI) * 1); beam.current.style.transform = `scaleX(${0.08 + 3.2 * gap})`; }
       if (glow.current) glow.current.style.opacity = String(Math.sin(open * Math.PI) * 0.9);
       if (night.current) {
+        // the night building is only painted once the doors start to part, so the page opens on the doors
+        night.current.style.visibility = open > 0.001 ? 'visible' : 'hidden';
         night.current.style.transform = `scale(${1.12 - 0.12 * open})`;
         // once the doors are open, the lights come on flat by flat, in six waves
         night.current.querySelectorAll<HTMLElement>('.bd-lights').forEach((el, k) => { el.style.opacity = String(clamp((p - (0.56 + k * 0.055)) / 0.035)); });
@@ -104,9 +110,9 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
     <section className="bism" ref={root} aria-label="Bismillah ir-Rahman ir-Rahim. Ya Allah.">
       <div className="bism-stage" ref={stage}>
         <div className="bd-night" ref={night}>
-          <img className="bd-back" src="/img/night-off.webp" alt="" aria-hidden="true" />
-          <img ref={img} src="/img/night-off.webp" alt="Empire Gold at night, a fifteen-storey tower on Dockyard Road, Mazgaon" fetchPriority="high" />
-          {[0, 1, 2, 3, 4, 5].map((k) => <img key={k} className="bd-lights" src={`/img/light-${k}.webp`} alt="" aria-hidden="true" decoding="async" />)}
+          <img className="bd-back" data-src="/img/night-off.webp" alt="" aria-hidden="true" />
+          <img ref={img} data-src="/img/night-off.webp" alt="Empire Gold at night, a fifteen-storey tower on Dockyard Road, Mazgaon" decoding="async" />
+          {[0, 1, 2, 3, 4, 5].map((k) => <img key={k} className="bd-lights" data-src={`/img/light-${k}.webp`} alt="" aria-hidden="true" decoding="async" />)}
         </div>
         <div className="bd-glow" ref={glow} aria-hidden="true" />
         <div className="bd-beam" ref={beam} aria-hidden="true" />
