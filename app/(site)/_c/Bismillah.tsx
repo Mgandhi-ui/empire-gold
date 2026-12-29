@@ -1,44 +1,48 @@
 'use client';
-// Opening scroll: the building stays in the background while Bismillah and Ya Allah rise in, one after the other.
+// Opening scroll: the building stays behind while a gold arch forms and Bismillah, then Ya Allah, appear inside it.
 import { useEffect, useRef } from 'react';
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+const span = (p: number, a: number, b: number) => ease(clamp((p - a) / (b - a)));
 
-function layer(el: HTMLElement | null, p: number, a: number, b: number, c: number, d: number) {
+function words(el: HTMLElement | null, p: number, a: number, b: number, c: number, d: number) {
   if (!el) return;
-  const tin = ease(clamp((p - a) / (b - a)));
-  const tout = ease(clamp((p - c) / (d - c)));
-  const z = -620 * (1 - tin) + 260 * tout;
-  const rx = 58 * (1 - tin) - 32 * tout;
-  const y = 70 * (1 - tin) - 90 * tout;
+  const tin = span(p, a, b), tout = span(p, c, d);
   el.style.opacity = String(tin * (1 - tout));
-  el.style.transform = `translate3d(0, ${y}px, ${z}px) rotateX(${rx}deg)`;
+  el.style.transform = `translate3d(0, ${24 * (1 - tin) - 30 * tout}px, ${-360 * (1 - tin) + 180 * tout}px)`;
+  el.style.filter = `blur(${(1 - tin) * 8 + tout * 6}px)`;
 }
+
+const ARCH = 'M12 438 L12 176 C12 104 74 58 150 10 C226 58 288 104 288 176 L288 438 Z';
+const ARCH_IN = 'M26 438 L26 180 C26 116 82 76 150 30 C218 76 274 116 274 180 L274 438';
 
 export default function Bismillah({ mobile, desktop }: { mobile: string; desktop: string }) {
   const root = useRef<HTMLDivElement>(null);
-  const bis = useRef<HTMLDivElement>(null);
-  const ya = useRef<HTMLDivElement>(null);
-  const shade = useRef<HTMLDivElement>(null);
-  const img = useRef<HTMLImageElement>(null);
-  const star = useRef<SVGSVGElement>(null);
-  const cue = useRef<HTMLDivElement>(null);
+  const r = {
+    img: useRef<HTMLImageElement>(null), shade: useRef<HTMLDivElement>(null), arch: useRef<HTMLDivElement>(null),
+    pat: useRef<SVGGElement>(null), bis: useRef<HTMLDivElement>(null), ya: useRef<HTMLDivElement>(null), cue: useRef<HTMLDivElement>(null),
+  };
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { root.current?.classList.add('still'); return; }
     let raf = 0;
     const run = () => {
       raf = 0;
-      const r = root.current!.getBoundingClientRect();
-      const p = clamp(-r.top / (r.height - window.innerHeight));
-      layer(bis.current, p, 0.08, 0.24, 0.40, 0.50);
-      layer(ya.current, p, 0.50, 0.64, 0.80, 0.90);
-      const dark = p < 0.05 ? 0 : p < 0.18 ? (p - 0.05) / 0.13 : p < 0.84 ? 1 : Math.max(0, 1 - (p - 0.84) / 0.12);
-      if (shade.current) shade.current.style.opacity = String(dark * 0.72);
-      if (img.current) img.current.style.transform = `scale(${1 + p * 0.14})`;
-      if (star.current) { star.current.style.opacity = String(dark * 0.5); star.current.style.transform = `rotate(${p * 90}deg) scale(${0.85 + p * 0.3})`; }
-      if (cue.current) cue.current.style.opacity = String(1 - clamp(p / 0.05));
+      const b = root.current!.getBoundingClientRect();
+      const p = clamp(-b.top / (b.height - window.innerHeight));
+      const arIn = span(p, 0.06, 0.22), arOut = span(p, 0.86, 0.97);
+      const dark = span(p, 0.03, 0.18) * (1 - arOut);
+      if (r.img.current) r.img.current.style.transform = `scale(${1 + p * 0.12})`;
+      if (r.shade.current) r.shade.current.style.opacity = String(dark);
+      if (r.arch.current) {
+        r.arch.current.style.opacity = String(arIn * (1 - arOut));
+        r.arch.current.style.transform = `translate3d(0, ${40 * (1 - arIn)}px, 0) rotateX(${26 * (1 - arIn)}deg) scale(${0.7 + 0.3 * arIn + 0.12 * arOut})`;
+      }
+      if (r.pat.current) r.pat.current.setAttribute('transform', `rotate(${p * 40} 150 260)`);
+      words(r.bis.current, p, 0.16, 0.30, 0.46, 0.54);
+      words(r.ya.current, p, 0.54, 0.68, 0.80, 0.88);
+      if (r.cue.current) r.cue.current.style.opacity = String(1 - clamp(p / 0.04));
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(run); };
     run();
@@ -52,23 +56,48 @@ export default function Bismillah({ mobile, desktop }: { mobile: string; desktop
       <div className="bism-stage">
         <picture>
           <source media="(max-width: 860px)" srcSet={mobile} />
-          <img ref={img} src={desktop} alt="Empire Gold, a fifteen-storey tower on Dockyard Road, Mazgaon" fetchPriority="high" />
+          <img ref={r.img} src={desktop} alt="Empire Gold, a fifteen-storey tower on Dockyard Road, Mazgaon" fetchPriority="high" />
         </picture>
-        <div className="bism-shade" ref={shade} />
-        <svg className="bism-star" ref={star} viewBox="-100 -100 200 200" aria-hidden="true">
-          <g fill="none" stroke="#E2C27A" strokeWidth="0.8">
-            <rect x="-62" y="-62" width="124" height="124" />
-            <rect x="-62" y="-62" width="124" height="124" transform="rotate(45)" />
-            <circle r="88" /><circle r="44" />
-            <rect x="-31" y="-31" width="62" height="62" transform="rotate(22.5)" />
-            <rect x="-31" y="-31" width="62" height="62" transform="rotate(67.5)" />
-          </g>
-        </svg>
+        <div className="bism-shade" ref={r.shade} />
         <div className="bism-3d">
-          <div className="bism-txt bism-b" ref={bis} lang="ar" dir="rtl"><span>بِسْمِ اللَّهِ</span> <span>الرَّحْمَٰنِ الرَّحِيمِ</span></div>
-          <div className="bism-txt bism-y" ref={ya} lang="ar" dir="rtl">يَا اللَّهُ</div>
+          <div className="bism-arch" ref={r.arch}>
+            <svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <linearGradient id="bg-gold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#F6DE9B" /><stop offset=".5" stopColor="#D2A449" /><stop offset="1" stopColor="#9C7128" />
+                </linearGradient>
+                <radialGradient id="bg-fill" cx=".5" cy=".42" r=".7">
+                  <stop offset="0" stopColor="#173A3A" /><stop offset="1" stopColor="#0B1C24" />
+                </radialGradient>
+                <pattern id="bg-star" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <g fill="none" stroke="#D2A449" strokeWidth=".6">
+                    <rect x="10" y="10" width="20" height="20" /><rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)" />
+                    <path d="M0 20h6M34 20h6M20 0v6M20 34v6" />
+                  </g>
+                </pattern>
+                <clipPath id="bg-clip"><path d={ARCH} /></clipPath>
+              </defs>
+              <path d={ARCH} fill="url(#bg-fill)" opacity=".94" />
+              <g clipPath="url(#bg-clip)" opacity=".16"><g ref={r.pat}><rect x="-200" y="-200" width="700" height="900" fill="url(#bg-star)" /></g></g>
+              <path d={ARCH} fill="none" stroke="url(#bg-gold)" strokeWidth="2.4" />
+              <path d={ARCH_IN} fill="none" stroke="url(#bg-gold)" strokeWidth=".8" opacity=".8" />
+              <g fill="url(#bg-gold)"><path d="M150 0 l5 9 -5 9 -5 -9z" /></g>
+            </svg>
+            <div className="bism-words">
+              <div className="bism-w bism-b" ref={r.bis}>
+                <p className="bism-ar" lang="ar" dir="rtl"><span>بِسْمِ اللَّهِ</span> <span>الرَّحْمَٰنِ الرَّحِيمِ</span></p>
+                <i className="bism-rule" aria-hidden="true" />
+                <p className="bism-en">In the name of Allah, the Most Gracious, the Most Merciful</p>
+              </div>
+              <div className="bism-w bism-y" ref={r.ya}>
+                <p className="bism-ar" lang="ar" dir="rtl">يَا اللَّهُ</p>
+                <i className="bism-rule" aria-hidden="true" />
+                <p className="bism-en">Ya Allah</p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="bism-cue" ref={cue} aria-hidden="true"><span>Scroll</span><i /></div>
+        <div className="bism-cue" ref={r.cue} aria-hidden="true"><span>Scroll</span><i /></div>
       </div>
     </section>
   );

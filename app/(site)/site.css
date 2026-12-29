@@ -541,31 +541,41 @@ img{max-width:100%;display:block}
 .floor8 .f8head{display:block}
 .floor8 .f8head h2{max-width:16ch}
 /* Bismillah opening */
+@font-face{font-family:'Amiri Quran';src:url('/fonts/amiri-quran.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Amiri';src:url('/fonts/amiri-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
-.bism{position:relative;height:330svh;background:#0E1620}
+.bism{position:relative;height:340svh;background:#0B1C24}
 .bism-stage{position:sticky;top:0;height:100svh;overflow:hidden}
-.bism picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform-origin:50% 40%;will-change:transform}
-.bism-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(14,22,32,.55),rgba(14,22,32,.95));opacity:0}
-.bism-star{position:absolute;left:50%;top:50%;width:min(130vw,900px);height:min(130vw,900px);margin:calc(min(130vw,900px)/-2) 0 0 calc(min(130vw,900px)/-2);opacity:0;pointer-events:none}
-.bism-3d{position:absolute;inset:0;display:grid;place-items:center;perspective:900px;perspective-origin:50% 50%;padding:0 16px}
-.bism-txt{grid-area:1/1;font-family:'Amiri',serif;font-weight:700;text-align:center;line-height:1.5;color:#EBCB7E;opacity:0;will-change:transform,opacity;transform-style:preserve-3d;
-  text-shadow:0 1px 0 #C9A158,0 2px 0 #B8893A,0 3px 0 #A77A2F,0 4px 0 #946A26,0 5px 0 #7F5A1F,0 6px 2px rgba(0,0,0,.35),0 14px 30px rgba(0,0,0,.55)}
-.bism-b{font-size:clamp(44px,6.4vw,104px)}
-.bism-y{font-size:clamp(96px,14vw,220px);line-height:1.3}
+.bism picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform-origin:50% 35%;will-change:transform}
+.bism-shade{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(11,28,36,.72),rgba(11,28,36,.86) 60%,rgba(11,28,36,.94));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.bism-3d{position:absolute;inset:0;display:grid;place-items:center;perspective:1000px}
+.bism-arch{position:relative;width:min(84vw,520px);aspect-ratio:300/440;max-height:84%;opacity:0;transform-style:preserve-3d;will-change:transform,opacity;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+.bism-arch>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bism-words{position:absolute;inset:22% 8% 8%;display:grid;place-items:center;perspective:700px;transform-style:preserve-3d}
+.bism-w{grid-area:1/1;text-align:center;opacity:0;will-change:transform,opacity,filter}
+.bism-ar{margin:0;font-family:'Amiri Quran','Amiri',serif;font-weight:400;line-height:1.9;
+  background:linear-gradient(180deg,#FBEBB5 0%,#E7C36E 45%,#B98A35 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(80,52,14,.9)) drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.bism-b .bism-ar{font-size:clamp(42px,12.6vw,74px);line-height:1.75}
+.bism-b .bism-ar span{display:block;white-space:nowrap}
+.bism-y .bism-ar{font-size:clamp(76px,24vw,150px);line-height:1.5}
+.bism-rule{position:relative;display:block;width:110px;height:1px;margin:10px auto 14px;background:linear-gradient(90deg,transparent,#D2A449 20%,#D2A449 80%,transparent)}
+.bism-rule::after{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;background:#E7C36E;transform:translate(-50%,-50%) rotate(45deg)}
+.bism-en{margin:0;color:rgba(246,233,200,.82);font-size:13px;letter-spacing:.02em;line-height:1.5;max-width:28ch;margin-inline:auto}
 .bism-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .bism-cue i{width:2px;height:34px;background:linear-gradient(#fff,transparent);animation:bcue 1.6s ease-in-out infinite}
 @keyframes bcue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
 .bism.still{height:auto}
 .bism.still .bism-stage{position:relative}
-.bism.still .bism-shade{opacity:.7}
-.bism.still .bism-3d{display:flex;flex-direction:column;justify-content:center;gap:12px}
-.bism.still .bism-txt{opacity:1;transform:none}
+.bism.still .bism-shade{opacity:1}
+.bism.still .bism-arch{opacity:1}
+.bism.still .bism-y{display:none}
+.bism.still .bism-b{opacity:1}
 .bism.still .bism-cue{display:none}
+@media(min-width:861px){.bism-en{font-size:15px}.bism-stage{top:72px;height:calc(100svh - 72px)}.bism-arch{max-height:88%}}
 @media(max-width:860px){
-  .bism-b span{display:block}
-  .bism-b{font-size:clamp(40px,12.5vw,72px);line-height:1.6}
-  .bism-y{font-size:30vw}
   .bism-stage{height:calc(100svh - 64px);top:64px}
+  .bism-cue{bottom:96px}
+  .bism-arch{width:86vw;max-height:78%}
 }
 .hero2.after-intro{min-height:0;display:block;background:var(--paper);padding:56px 0 48px}
 .hero2.after-intro .h2copy{width:auto;max-width:720px}
@@ -579,12 +589,11 @@ img{max-width:100%;display:block}
 .faith-pts svg{width:28px;height:28px;flex:none;fill:none;stroke:#B8893A;stroke-width:1.4;margin-top:2px}
 .faith-pts b{display:block;font-size:17px;margin-bottom:6px;color:var(--ink)}
 .faith-pts span{color:var(--muted);font-size:15px;line-height:1.5}
-@media(max-width:860px){.faith-pts{grid-template-columns:minmax(0,1fr);gap:12px}.faith-pts li{padding:16px}.bism-cue{bottom:96px}.bism-b{font-size:clamp(44px,14vw,76px)}}
+@media(max-width:860px){.faith-pts{grid-template-columns:minmax(0,1fr);gap:12px}.faith-pts li{padding:16px}}
 .faith-ar{font-family:'Amiri',serif;font-weight:700;font-size:34px;color:#B8893A;margin:0 0 4px;line-height:1.4}
 .faith-ph{margin:28px 0 0}
 .faith-ph img{display:block;width:100%}
 .faith-ph figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 .faith-pts li:nth-child(4),.faith-pts li:nth-child(5){grid-column:span 1}
 @media(min-width:861px){.faith-pts{grid-template-columns:repeat(6,minmax(0,1fr))}.faith-pts li{grid-column:span 2}.faith-pts li:nth-child(n+4){grid-column:span 3}}
-@media(max-width:860px){.faith-ph{margin:22px -20px 0}.faith-ph figcaption{padding:0 20px}.bism-b{font-size:clamp(38px,11vw,64px)}}
-.bism-b span{white-space:nowrap}
+@media(max-width:860px){.faith-ph{margin:22px -20px 0}.faith-ph figcaption{padding:0 20px}}
