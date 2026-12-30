@@ -21,7 +21,8 @@ export async function POST(req: Request) {
     const interested = TYPES.includes(String(b.interested)) ? String(b.interested) : null;
     const budget = BUDGETS.includes(String(b.budget)) ? String(b.budget) : null;
     const ref = clip(b.ref, 40).toLowerCase().replace(/[^a-z0-9_-]/g, '');
-    const source = REF_SOURCE[ref] ?? 'website';
+    // broker links from the kit look like ?ref=b-ahmed-patel
+    const source = ref.startsWith('b-') ? 'broker' : REF_SOURCE[ref] ?? 'website';
     const visit = clip(b.visit, 40);
     const role = String(b.role) === 'broker' ? 'broker' : 'buyer';
     const firm = clip(b.firm, 100);
